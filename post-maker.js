@@ -1,10 +1,10 @@
 // Post maker: writes an Updates post (Markdown, cover art, data/updates.js entry, sitemap line)
-// and commits it to master in one commit through the GitHub API. GitHub Pages then deploys it.
+// and commits it to main in one commit through the GitHub API. GitHub Pages then deploys it.
 // Access is the GitHub token: only an allowed account with write access to the repo can publish.
 (function () {
   const OWNER = "theminesastudios";
-  const REPO = ".github";
-  const BRANCH = "master";
+  const REPO = "website";
+  const BRANCH = "main";
   const ALLOWED = ["neodevils"];
   const TOKEN_KEY = "pm-token";
   const DRAFT_KEY = "pm-draft";
