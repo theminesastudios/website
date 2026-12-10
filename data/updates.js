@@ -1,0 +1,110 @@
+// Index of the Updates posts (updates.html, update.html?post=<slug>).
+// Loaded as a plain script so both pages render on first paint (no fetch), which lets the
+// cover art, label and date morph between the list and the post with a view transition.
+//
+// Each post's text is Markdown in data/updates/<slug>.md (headings, lists, **bold**, links,
+// `code`, quotes). To publish a post, add its Markdown file and an entry here.
+// date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
+window.MINESA_UPDATES = [
+  {
+    slug: "2026-12-03",
+    date: "2026-12-03",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-12-03-cover.webp",
+    imageWidth: 1684,
+    imageHeight: 934,
+    imageAlt: "Three goblins camping beside a forest river, painted in a classical oil-painting style",
+    title: "The Vanity Set and World chat",
+    summary: "The Gear Manager gains a cosmetic Vanity Set, World chat connects players across dungeon servers, and busy fights run smoother.",
+    body: "data/updates/2026-12-03.md",
+  },
+  {
+    slug: "2026-11-26",
+    date: "2026-11-26",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-11-26-cover.webp",
+    imageWidth: 1403,
+    imageHeight: 1121,
+    imageAlt: "Sentinel, Justicar & Templar as \"Waiting for the Stage, Richard Caton Woodville, 1851. oil on canvas\"",
+    title: "Guild War, Sentinel and Templar reworks, and bursts that land in full",
+    summary: "Guild War opens with its own lane arena, the Sentinel and Templar get full reworks, the Gear Manager holds 20 sets, and mobs no longer heal back mid-fight.",
+    body: "data/updates/2026-11-26.md",
+  },
+  {
+    slug: "2026-11-19",
+    date: "2026-11-19",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-11-19-cover.webp",
+    imageWidth: 1447,
+    imageHeight: 1087,
+    imageAlt: "Necromancer as a rift mode image covering",
+    title: "Dungeon Rifts are here",
+    summary: "Weekly Rift affixes come to Dread runs, along with clearer combat feedback, easier Neo's Quests, Paladin balance changes and a batch of bug fixes.",
+    body: "data/updates/2026-11-19.md",
+  },
+  {
+    slug: "2026-11-12",
+    date: "2026-11-12",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-11-12-cover.webp",
+    imageWidth: 1448,
+    imageHeight: 1086,
+    imageAlt: "Justicar & Flameseer on fire",
+    title: "New talent builds, better chat, a new world map, gear sets and a lot of bug fixes.",
+    summary: "New talent builds, better chat, a new world map, gear sets and a lot of bug fixes",
+    body: "data/updates/2026-11-12.md",
+  },
+  {
+    slug: "2026-11-05",
+    date: "2026-11-05",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-11-05-cover.webp",
+    imageWidth: 1672,
+    imageHeight: 941,
+    imageAlt: "A hooded violet rogue wielding twin blades amid shadowy spirits under a purple moon",
+    title: "Boss fixes, all-week guild raids, and protection against bot floods",
+    summary: "This week we fixed boss fights in several dungeons, let guilds open the Legends' Inn gate on any day, buffed Heavy Blows, made touch controls easier to use, and added protection against the bot floods from 29 October.",
+    body: "data/updates/2026-11-05.md",
+  },
+  {
+    slug: "2026-10-29",
+    date: "2026-10-29",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-10-29-cover.webp",
+    imageWidth: 1688,
+    imageHeight: 932,
+    imageAlt: "A painting of a seaside stone tower at sunset, with a cloaked child watching sheep on the grassy cliffs",
+    title: "Legends' Inn guild raid, Neo's quests and Dread gates",
+    summary:
+      "Legends' Inn opens every Wednesday as a guild raid, Neo hands out daily and weekly quests, five regions get Dread gates, skill upgrades are instant and you can teleport from the map.",
+    body: "data/updates/2026-10-29.md",
+  },
+  {
+    slug: "2026-10-22",
+    date: "2026-10-22",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-10-22-cover.webp",
+    imageWidth: 1842,
+    imageHeight: 854,
+    imageAlt:
+      "A painting of a knight in gold-horned armour spinning a blue sword slash between two training dummies with green and pink banners in a sunlit stone courtyard.",
+    title: "Play on your phone, Bezix the donkey and daily Dragon Ore",
+    summary:
+      "Touch controls for phones and tablets, the Bezix donkey mount, a mailbox for your keep, set daily Dragon Ore payouts and fewer crashes.",
+    body: "data/updates/2026-10-22.md",
+  },
+  {
+    slug: "2026-10-16",
+    date: "2026-10-16",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-10-16-mica-art.webp",
+    imageWidth: 1500,
+    imageHeight: 855,
+    imageAlt:
+      "Mica's painting of a knight in gold-trimmed armour riding a spiked blue beast past a striped tent in a sunny village.",
+    title: "Rankings, resumable runs, Ruby charms and the Green Knight",
+    summary:
+      "Global rankings, dungeon runs that survive a disconnect, the Green Knight's Hallow's Eve arena, stronger Ruby charms and a long list of crash fixes.",
+    body: "data/updates/2026-10-16.md",
+  },
+];
