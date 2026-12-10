@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <title>Page not found | The Minesa Studios</title>
     <meta name="description" content="This page wandered off the roadmap. Guide Paladin across the road and back home." />
@@ -13,8 +13,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,700;1,700&family=Spline+Sans+Mono:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="/404.css?v=5" />
-    <script src="/404.js?v=8" defer></script>
+    <link rel="stylesheet" href="/404.css?v=6" />
+    <script src="/404.js?v=9" defer></script>
   </head>
   <body class="nf">
     <main
@@ -22,7 +22,7 @@
       id="game"
       tabindex="0"
       role="application"
-      aria-label="Paladin road game. Move with A and D. Jump with Space, W, or Arrow Up."
+      aria-label="Paladin road game. Move with A and D or the touch joystick. Jump with Space, W, Arrow Up, or by pushing the joystick up."
     >
       <canvas class="nf-canvas" id="gameCanvas"></canvas>
 
@@ -35,9 +35,12 @@
       <a class="nf-shortcut" href="/index.html">Shortcut home</a>
       <div class="nf-status" id="status" role="status">A / D move · Space jump</div>
       <div class="nf-touch" aria-hidden="true">
-        <button class="nf-touch-btn" data-key="left" type="button">A</button>
-        <button class="nf-touch-btn nf-touch-jump" data-key="jump" type="button">↥</button>
-        <button class="nf-touch-btn" data-key="right" type="button">D</button>
+        <div class="nf-joystick" id="joystick">
+          <span class="nf-joystick-arrow nf-joystick-left">‹</span>
+          <span class="nf-joystick-arrow nf-joystick-up">⌃</span>
+          <span class="nf-joystick-arrow nf-joystick-right">›</span>
+          <div class="nf-joystick-thumb" id="joystickThumb"></div>
+        </div>
       </div>
     </main>
   </body>

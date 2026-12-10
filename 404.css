@@ -14,6 +14,8 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 body.nf {
@@ -29,6 +31,8 @@ body.nf {
   cursor: crosshair;
   outline: none;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -80,8 +84,7 @@ body.nf {
 }
 
 .nf-shortcut,
-.nf-status,
-.nf-touch-btn {
+.nf-status {
   border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 0;
   background: rgba(9, 9, 9, 0.78);
@@ -121,29 +124,79 @@ body.nf {
 .nf-touch {
   position: absolute;
   right: max(16px, env(safe-area-inset-right));
-  bottom: max(14px, env(safe-area-inset-bottom));
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 3;
   display: none;
-  gap: 9px;
 }
 
-.nf-touch-btn {
-  width: 46px;
-  height: 46px;
-  font: 700 15px "Spline Sans Mono", monospace;
+.nf-joystick {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0 28%, transparent 29%),
+    rgba(9, 9, 9, 0.58);
+  box-shadow:
+    0 12px 28px rgba(9, 9, 9, 0.28),
+    inset 0 0 0 2px rgba(9, 9, 9, 0.32);
+  touch-action: none;
 }
 
-.nf-touch-jump {
-  transform: translateY(-13px);
+.nf-joystick-arrow {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(9, 9, 9, 0.46);
+}
+
+.nf-joystick-left {
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nf-joystick-up {
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+}
+
+.nf-joystick-right {
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nf-joystick-thumb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  background: rgba(9, 9, 9, 0.86);
+  box-shadow:
+    0 5px 0 rgba(255, 255, 255, 0.16) inset,
+    0 8px 14px rgba(9, 9, 9, 0.36);
+  transform: translate(-50%, -50%);
+}
+
+.nf-joystick.is-active .nf-joystick-thumb {
+  background: var(--nf-violet);
 }
 
 @media (pointer: coarse), (max-width: 700px) {
   .nf-touch {
-    display: flex;
+    display: block;
   }
 
   .nf-status {
-    max-width: 104px;
+    max-width: 112px;
     padding: 6px 8px;
     line-height: 1.35;
     text-align: center;
