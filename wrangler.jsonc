@@ -1,0 +1,21 @@
+{
+	"name": "theminesa-website",
+	"compatibility_date": "2026-12-10",
+	"workers_dev": true,
+	"previews": {},
+	"assets": {
+		"directory": "./",
+		"not_found_handling": "404-page"
+	},
+	"env": {
+		"production": {
+			"name": "theminesa-website",
+			"routes": [
+				{
+					"pattern": "theminesa.studio",
+					"custom_domain": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,12 @@
+.git/
+.wrangler/
+.github/
+.gitignore
+.assetsignore
+_config.yml
+CNAME
+README.md
+api/
+dist/
+node_modules/
+wrangler.jsonc
