@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yin — Privacy Policy | The Minesa Studios</title>
+    <meta name="description" content="Privacy Policy for Yin, the custom rich presence Discord app by The Minesa Studios." />
+    <link rel="canonical" href="https://theminesa.studio/yin-privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Minesa Studios" />
+    <meta property="og:title" content="Yin — Privacy Policy" />
+    <meta property="og:url" content="https://theminesa.studio/yin-privacy.html" />
+    <link rel="stylesheet" href="style.css?v=16" />
+    <link rel="stylesheet" href="yin.css?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Roboto+Mono:wght@400;600;700&display=swap"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/yin.svg" />
+  </head>
+  <body>
+    <header class="yin-header">
+      <a class="u-logo" href="./index.html" aria-label="The Minesa Studios home">
+        <picture>
+          <source srcset="./assets/navigation-assets/Logo-black.svg" media="(prefers-color-scheme: light)" />
+          <img src="./assets/navigation-assets/Logo.svg" alt="" width="52" height="51" />
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__item site-nav__item--team" href="./team.html">
+          <img src="./assets/navigation-assets/TEAM%20STAMP.svg" alt="" width="50" height="50" />
+          <span>Team</span>
+        </a>
+        <span class="site-nav__divider" aria-hidden="true"></span>
+        <a class="site-nav__item site-nav__item--updates" href="./updates.html">
+          <img src="./assets/navigation-assets/RELEASE%20STAMP.svg" alt="" width="50" height="50" />
+          <span>Updates</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="yin-main">
+      <h1>Privacy Policy</h1>
+      <p class="yin-updated">Yin · Last updated November 29, 2026</p>
+
+      <div class="yin-legal">
+        <p>
+          Yin ("the App") is a Discord app operated by The Minesa Studios ("we", "us") that displays a custom
+          rich presence card on your Discord profile. This policy explains what we collect, why, and how you
+          can delete it.
+        </p>
+
+        <h2>What we collect</h2>
+        <ul>
+          <li>Your Discord user ID, received when you install the App or use <code>/connect</code>.</li>
+          <li>OAuth2 access and refresh tokens granted through Discord's authorization flow, stored encrypted.</li>
+          <li>The presence fields you configure: title, text lines, platform, timer mode and minutes, image URLs or uploaded images, and optional link buttons.</li>
+          <li>Technical state needed to run the App: whether your card is enabled, when its timer started, and when your tokens expire.</li>
+        </ul>
+
+        <h2>What we do with it</h2>
+        <ul>
+          <li>Send the presence you configured to Discord's headless-session endpoint so your card stays visible.</li>
+          <li>Refresh your OAuth2 token when it expires so the card can be kept alive.</li>
+        </ul>
+        <p>We do not read your messages, contacts, or other accounts. We do not sell or share your data with third parties, and we show no ads.</p>
+
+        <h2>Where it lives</h2>
+        <p>
+          Data is stored on Cloudflare (Workers and D1). Tokens are encrypted at rest. The App runs on
+          <a href="https://yin.theminesa.studio">our Cloudflare Worker</a> and only
+          talks to Discord's API on your behalf.
+        </p>
+
+        <h2>How long we keep it</h2>
+        <p>
+          While your card is enabled, a scheduled job refreshes it periodically. Run
+          <code>/disconnect</code> in Discord at any time to revoke our access and delete everything we hold about
+          you — user ID, tokens and card configuration are removed immediately.
+        </p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li><code>/disconnect</code> deletes all of your data.</li>
+          <li>Removing the App from your Discord profile stops us from reaching Discord on your behalf.</li>
+          <li>You can revoke Yin's OAuth2 access in Discord Settings → Authorized Apps — your card stops updating, but stored data is deleted only through <code>/disconnect</code> or a deletion request to <a href="mailto:support@theminesa.studio">support@theminesa.studio</a>.</li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>The App is not directed at children under 13, and we do not knowingly collect their data.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, the new version is published on this page with an updated date.</p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions or deletion requests:
+          <a href="mailto:support@theminesa.studio">support@theminesa.studio</a> ·
+          <a href="./yin.html">Back to Yin</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="yin-footer">
+      <nav>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <img src="./assets/leaf_left.svg" alt="" style="width: 24px; height: 100%" />
+          <a href="https://discord.gg/the-minesa-studios-1295512336353722438">COMMUNITY</a>
+          <img src="./assets/leaf_right.svg" alt="" style="width: 24px; height: 100%" />
+        </div>
+        <a href="https://www.instagram.com/minesa.team/">@MINESASTUDIOS</a>
+      </nav>
+    </footer>
+  </body>
+</html>

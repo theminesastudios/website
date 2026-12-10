@@ -1,0 +1,171 @@
+/* Yin pages: hero (yin.html) and legal pages (yin-privacy.html, yin-terms.html).
+   Same language as the rest of the site: garamond italic titles, mono uppercase
+   links, dotted-underline hover, brown accents. */
+
+body {
+  height: auto;
+  min-height: 100vh;
+  overflow: auto;
+}
+
+.yin-header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+}
+
+.yin-header .u-logo {
+  display: inline-flex;
+  align-items: center;
+  border: none !important;
+}
+
+.yin-header .u-logo:hover {
+  border: none !important;
+  background: none !important;
+  transform: none !important;
+}
+
+main.yin-main {
+  display: block;
+  height: auto;
+  min-height: unset;
+  flex: 1;
+  width: min(760px, 92vw);
+  margin: 0 auto;
+  padding: 24px 0 64px;
+  text-align: center;
+}
+
+.yin-main > h1 {
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin-top: 50px;
+}
+
+.yin-tagline {
+  margin: 18px auto 0;
+  font-size: 19px;
+  line-height: 1.55;
+  max-width: 560px;
+  opacity: 0.85;
+}
+
+.yin-links {
+  margin-top: 40px;
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yin-links li a {
+  border: 3px dotted transparent;
+  padding: 5px;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 2.1px;
+  font-size: 14px;
+  transition: all 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.yin-links li a:hover {
+  color: #ffffff;
+  border: 3px solid #4f4f4f98;
+  border-radius: 8px;
+  background-color: #4f4f4f;
+  transform: rotate(3deg);
+}
+
+@media (max-width: 768px) {
+  .yin-links .link-name {
+    display: inline;
+  }
+}
+
+.yin-features {
+  margin: 56px auto 0;
+  max-width: 560px;
+  text-align: left;
+}
+
+.yin-features h2 {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--minesa-brown);
+  margin-bottom: 14px;
+}
+
+.yin-features ul {
+  list-style: none;
+}
+
+.yin-features li {
+  padding: 8px 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.yin-features li code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--minesa-brown);
+}
+
+.yin-features li + li {
+  border-top: 1px dotted rgba(128, 128, 128, 0.35);
+}
+
+.yin-legal {
+  max-width: 640px;
+  text-align: left;
+}
+
+.yin-legal h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 32px 0 8px;
+}
+
+.yin-legal p,
+.yin-legal li {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.yin-legal ul {
+  padding-left: 22px;
+}
+
+.yin-legal li {
+  margin: 6px 0;
+}
+
+.yin-legal .yin-updated {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-top: 12px;
+}
+
+.yin-footer {
+  padding: 24px 0 32px;
+}
