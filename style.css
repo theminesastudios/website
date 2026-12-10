@@ -278,18 +278,18 @@ li a {
 }
 
 .mini-sticker {
-  top: -72px;
+  top: 50%;
   left: 50%;
   z-index: 3;
   display: flex;
   align-items: center;
   padding: 0;
-  transform: translate(-50%, 44px) scale(0.25) rotate(-14deg);
+  transform: translate(-50%, -50%) scale(0.18) rotate(-14deg);
 }
 
 .mini-sticker img {
-  width: 38px;
-  height: 19px;
+  width: 56px;
+  height: 28px;
   filter:
     drop-shadow(2px 0 0 #ffffff)
     drop-shadow(-2px 0 0 #ffffff)
@@ -299,13 +299,13 @@ li a {
 }
 
 .mini-arrow {
-  top: -68px;
+  top: -58px;
   left: 50%;
   z-index: 1;
-  width: 210px;
-  height: 115px;
+  width: 160px;
+  height: 88px;
   overflow: visible;
-  transform: translate(-38%, 48px) scale(0.25) rotate(14deg);
+  transform: translate(-30%, 44px) scale(0.25) rotate(14deg);
   transform-origin: 20% 80%;
 }
 
@@ -378,28 +378,28 @@ li a {
 .project-item--mini a:focus-visible ~ .mini-sticker,
 .project-item--mini:focus-within .mini-sticker {
   opacity: 1;
-  transform: translate(-50%, 0) scale(1) rotate(-5deg);
+  transform: translate(-170px, -40px) scale(1) rotate(-8deg);
 }
 
 .project-item--mini a:hover ~ .mini-arrow,
 .project-item--mini a:focus-visible ~ .mini-arrow,
 .project-item--mini:focus-within .mini-arrow {
   opacity: 1;
-  transform: translate(-38%, 0) scale(1) rotate(-3deg);
+  transform: translate(-30%, 0) scale(1) rotate(-3deg);
 }
 
 .project-item--mini a:hover ~ .mini-discord,
 .project-item--mini a:focus-visible ~ .mini-discord,
 .project-item--mini:focus-within .mini-discord {
   opacity: 1;
-  transform: translate(-122px, -82px) scale(1) rotate(-13deg);
+  transform: translate(74px, -82px) scale(1) rotate(9deg);
 }
 
 .project-item--mini a:hover ~ .mini-vercel,
 .project-item--mini a:focus-visible ~ .mini-vercel,
 .project-item--mini:focus-within .mini-vercel {
   opacity: 1;
-  transform: translate(-50%, 31px) scale(1) rotate(7deg);
+  transform: translate(-50%, 8px) scale(1) rotate(7deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
