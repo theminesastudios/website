@@ -269,10 +269,16 @@
 
   window.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
-    if (["a", "d", "w", " ", "arrowleft", "arrowright", "arrowup"].includes(key)) {
-      event.preventDefault();
-      setKey(key, true);
+    if (!["a", "d", "w", " ", "arrowleft", "arrowright", "arrowup"].includes(key)) return;
+
+    if (document.activeElement !== game) {
+      const bodyHasFocus = document.activeElement === document.body || document.activeElement === null;
+      if (!bodyHasFocus || !["a", "d", "w"].includes(key)) return;
+      game.focus({ preventScroll: true });
     }
+
+    event.preventDefault();
+    setKey(key, true);
   });
 
   window.addEventListener("keyup", (event) => {
