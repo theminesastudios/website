@@ -55,6 +55,10 @@
   max-width: 520px;
 }
 
+.pm-grid[hidden] {
+  display: none;
+}
+
 .pm-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
