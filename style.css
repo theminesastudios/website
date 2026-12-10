@@ -283,7 +283,6 @@ li a {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 8px;
   padding: 9px 13px;
   border: 3px solid #ffffff;
   border-radius: 15px;
@@ -292,11 +291,6 @@ li a {
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.2),
     0 14px 28px rgba(0, 0, 0, 0.28);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
   transform: translate(-50%, 44px) scale(0.25) rotate(-14deg);
 }
 
