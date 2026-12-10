@@ -220,8 +220,11 @@
       if (object.type === "home" && overlap(player, object)) reachHome();
     });
 
-    const desiredCamera = Math.max(0, player.x - width * 0.34);
-    cameraX += (desiredCamera - cameraX) * Math.min(1, dt * 5);
+    const compactControls = width < 500;
+    const cameraAnchor = compactControls ? 0.22 : 0.34;
+    const cameraRate = compactControls ? 10 : 5;
+    const desiredCamera = Math.max(0, player.x - width * cameraAnchor);
+    cameraX += (desiredCamera - cameraX) * Math.min(1, dt * cameraRate);
     ensureSegments();
   }
 
