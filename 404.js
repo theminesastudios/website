@@ -3,6 +3,8 @@
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const status = document.getElementById("status");
+  const joystick = document.getElementById("joystick");
+  const joystickThumb = document.getElementById("joystickThumb");
 
   const SEGMENT = 1200;
   const MOVE_SPEED = 310;
@@ -49,6 +51,7 @@
   });
 
   const keys = { left: false, right: false, jump: false };
+  const touchKeys = { left: false, right: false, jump: false };
   const player = {
     x: 90,
     y: 0,
@@ -170,13 +173,13 @@
   function update(dt) {
     if (won) return;
 
-    const direction = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    const direction = ((keys.right || touchKeys.right) ? 1 : 0) - ((keys.left || touchKeys.left) ? 1 : 0);
     if (direction !== 0) player.face = direction;
     const targetVx = direction * MOVE_SPEED;
     player.vx += (targetVx - player.vx) * Math.min(1, dt * 12);
     if (direction === 0 && Math.abs(player.vx) < 8) player.vx = 0;
 
-    if (keys.jump) jump();
+    if (keys.jump || touchKeys.jump) jump();
 
     player.x += player.vx * dt;
     player.x = Math.max(12, player.x);
@@ -393,7 +396,7 @@
   }
 
   function updateSpriteState() {
-    const moving = Math.abs(player.vx) > 32 && (keys.left || keys.right);
+    const moving = Math.abs(player.vx) > 32 && (keys.left || keys.right || touchKeys.left || touchKeys.right);
     const state = !player.grounded
       ? (player.vy > 0 ? "jump" : "fall")
       : moving
@@ -500,20 +503,73 @@
     setKey(event.key.toLowerCase(), false);
   });
 
-  document.querySelectorAll("[data-key]").forEach((button) => {
-    const key = button.dataset.key;
-    const press = (value) => {
-      keys[key] = value;
-      game.focus({ preventScroll: true });
-    };
-    button.addEventListener("pointerdown", (event) => {
-      event.preventDefault();
-      button.setPointerCapture(event.pointerId);
-      press(true);
-    });
-    button.addEventListener("pointerup", () => press(false));
-    button.addEventListener("pointercancel", () => press(false));
+  let joystickPointer = null;
+
+  function moveJoystick(event) {
+    const rect = joystick.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const radius = rect.width / 2 - 23;
+    let dx = event.clientX - centerX;
+    let dy = event.clientY - centerY;
+    const distance = Math.hypot(dx, dy);
+    if (distance > radius) {
+      dx = dx / distance * radius;
+      dy = dy / distance * radius;
+    }
+
+    joystickThumb.style.transform = `translate(-50%, -50%) translate(${dx}px, ${dy}px)`;
+    touchKeys.left = dx < -10;
+    touchKeys.right = dx > 10;
+    touchKeys.jump = dy < -20;
+  }
+
+  function resetJoystick() {
+    joystickPointer = null;
+    touchKeys.left = false;
+    touchKeys.right = false;
+    touchKeys.jump = false;
+    joystick.classList.remove("is-active");
+    joystickThumb.style.transform = "translate(-50%, -50%)";
+  }
+
+  joystick.addEventListener("pointerdown", (event) => {
+    if (joystickPointer !== null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    joystickPointer = event.pointerId;
+    joystick.setPointerCapture(event.pointerId);
+    joystick.classList.add("is-active");
+    game.focus({ preventScroll: true });
+    moveJoystick(event);
   });
+
+  joystick.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== joystickPointer) return;
+    event.preventDefault();
+    event.stopPropagation();
+    moveJoystick(event);
+  });
+
+  ["pointerup", "pointercancel"].forEach((type) => {
+    joystick.addEventListener(type, (event) => {
+      if (event.pointerId !== joystickPointer) return;
+      event.preventDefault();
+      event.stopPropagation();
+      resetJoystick();
+    });
+  });
+
+  joystick.addEventListener("click", (event) => event.stopPropagation());
+
+  game.addEventListener("contextmenu", (event) => event.preventDefault());
+  game.addEventListener("selectstart", (event) => event.preventDefault());
+  game.addEventListener("dblclick", (event) => event.preventDefault());
+  document.addEventListener("gesturestart", (event) => event.preventDefault());
+
+  if (window.matchMedia("(pointer: coarse), (max-width: 700px)").matches) {
+    status.textContent = "Drag move · Up jump";
+  }
 
   game.addEventListener("click", (event) => {
     const clickX = event.clientX;
