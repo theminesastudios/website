@@ -283,20 +283,19 @@ li a {
   z-index: 3;
   display: flex;
   align-items: center;
-  padding: 9px 13px;
-  border: 3px solid #ffffff;
-  border-radius: 15px;
-  background: #fffef0;
-  color: #1b1b1b;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.2),
-    0 14px 28px rgba(0, 0, 0, 0.28);
+  padding: 0;
   transform: translate(-50%, 44px) scale(0.25) rotate(-14deg);
 }
 
 .mini-sticker img {
   width: 38px;
   height: 19px;
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.26));
 }
 
 .mini-arrow {
@@ -363,6 +362,16 @@ li a {
 .mini-vercel {
   width: 34px;
   height: 34px;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(2px 2px 0 #ffffff)
+    drop-shadow(-2px 2px 0 #ffffff)
+    drop-shadow(2px -2px 0 #ffffff)
+    drop-shadow(-2px -2px 0 #ffffff)
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
 }
 
 .project-item--mini a:hover ~ .mini-sticker,
