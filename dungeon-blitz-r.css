@@ -1,0 +1,1550 @@
+/* Dungeon Blitz: R (Figma: Websites > Main + Classes & Disciplines), ported from minesa-v6.
+   Fonts come from Google Fonts in dungeon-blitz-r.html. */
+.dbr {
+  --font-vollkorn: "Vollkorn SC";
+  --font-averia: "Averia Serif Libre";
+  --font-roboto-serif: "Roboto Serif";
+}
+
+body {
+  margin: 0;
+}
+
+.dbr {
+  --dbr-gold: #eac06b;
+  --dbr-red: #ff4949;
+  --dbr-maroon: #a84b4b;
+  /* Maroon lifted for text on the brown stage: 4.9:1 on #3b2820. */
+  --dbr-rose: #f08a7b;
+  --dbr-cream: #ffe0a2;
+  --dbr-sand: #e0cda7;
+  --dbr-night: #140b08;
+  --dbr-header-h: 89px;
+  /* Spring approximations (no overshoot / light overshoot). */
+  --dbr-spring: linear(0, 0.157, 0.438, 0.66, 0.808, 0.897, 0.948, 0.976, 0.99, 0.997, 1);
+  --dbr-spring-snappy: linear(0, 0.204, 0.624, 0.96, 1.08, 1.06, 1.02, 1);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-vollkorn), serif;
+}
+
+:root:has(.dbr) {
+  background: var(--dbr-night, #140b08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.dbr) {
+    scroll-behavior: smooth;
+  }
+}
+
+.dbr img {
+  display: block;
+  max-width: none;
+}
+
+.dbr button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dbr a {
+  color: inherit;
+}
+
+.dbr :focus-visible {
+  outline: 2px solid var(--dbr-gold);
+  outline-offset: 3px;
+}
+
+.dbr ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dbr-skip {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--dbr-gold);
+  border-radius: 3px;
+  background: var(--dbr-maroon);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+
+.dbr-skip:focus-visible {
+  translate: 0 0;
+}
+
+.dbr main:focus {
+  outline: none;
+}
+
+.dbr section {
+  scroll-margin-top: var(--dbr-header-h);
+}
+
+/* ---------- Parallax (CSS scroll-driven; static where unsupported or reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .dbr-parallax {
+      animation: dbr-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .dbr-footer .dbr-parallax {
+      animation-name: dbr-rise;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .dbr-header::before {
+      animation: dbr-header-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 40vh 80vh;
+    }
+
+    .dbr-header .dbr-logo-mark {
+      animation: dbr-mark-light linear both;
+      animation-timeline: scroll(root);
+      animation-range: 40vh 80vh;
+    }
+  }
+}
+
+/* The Minesa mark is black ink; over dark ground it is drawn light. */
+.dbr-header .dbr-logo-mark,
+.dbr-footer .dbr-logo-mark {
+  filter: invert(0.93);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dbr-header .dbr-logo-mark {
+      filter: none;
+    }
+  }
+}
+
+@keyframes dbr-mark-light {
+  to {
+    filter: invert(0.93);
+  }
+}
+
+@keyframes dbr-parallax {
+  to {
+    translate: 0 var(--dbr-shift, 0px);
+  }
+}
+
+@keyframes dbr-rise {
+  from {
+    translate: 0 var(--dbr-shift, 0px);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes dbr-header-solid {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Header ---------- */
+.dbr-header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--dbr-header-h);
+  padding: 0 33px;
+}
+
+/* Solid backdrop that fades in once the hero scrolls away (always on without scroll timelines). */
+.dbr-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 11, 8, 0.92);
+  border-bottom: 1px solid rgba(234, 192, 107, 0.25);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .dbr-header::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbr-header::before {
+    opacity: 1;
+  }
+}
+
+.dbr-header-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.dbr-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+  border-radius: 4px;
+}
+
+.dbr-nav {
+  position: relative;
+  height: var(--dbr-header-h);
+}
+
+.dbr-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  height: 100%;
+}
+
+.dbr-nav li {
+  height: 100%;
+}
+
+.dbr-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.48px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The banner is 129px wide in the design; centring it keeps the design's spacing between items. */
+.dbr-nav-bg {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 64.5px);
+  width: 129px;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.25s var(--dbr-spring), transform 0.35s var(--dbr-spring);
+}
+
+.dbr-nav-item.is-active .dbr-nav-bg {
+  opacity: 1;
+  transform: none;
+}
+
+.dbr-nav-item span {
+  position: relative;
+}
+
+.dbr-nav-item:not(.is-soon):hover span {
+  color: var(--dbr-cream);
+}
+
+.dbr-nav-item.is-soon {
+  color: rgba(255, 255, 255, 0.6);
+  cursor: default;
+}
+
+.dbr-launch {
+  position: relative;
+  justify-self: end;
+  padding: 10px;
+  border: 1px solid var(--dbr-gold);
+  border-radius: 3px;
+  background: var(--dbr-maroon);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 11px;
+  letter-spacing: -0.48px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s var(--dbr-spring);
+}
+
+.dbr-launch:hover {
+  background: #bd5656;
+}
+
+.dbr-launch:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero ---------- */
+.dbr-main {
+  position: relative;
+  min-height: max(100vh, 720px);
+  overflow: hidden;
+}
+
+/* Taller than the hero so the art has room to travel. */
+.dbr-main-bg-wrap {
+  --dbr-shift: 18vh;
+  position: absolute;
+  inset: 0 0 -20vh;
+}
+
+.dbr-main-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% top;
+  opacity: 0.9;
+}
+
+/* Figma: gradient starts at x=497/1978 and is fully black at 59.6% of the rest. */
+.dbr-main-shade {
+  position: absolute;
+  inset: 0 0 0 25.1%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 59.615%);
+}
+
+.dbr-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dbr-cloud {
+  position: absolute;
+  height: auto;
+  opacity: 0.85;
+}
+
+/* Far clouds move least, near clouds most. */
+.dbr-cloud-a { --dbr-shift: -14vh; left: 4%; top: 17%; width: clamp(140px, 15vw, 240px); }
+.dbr-cloud-b { --dbr-shift: -26vh; left: 27%; top: 9%; width: clamp(110px, 11vw, 187px); }
+.dbr-cloud-c { --dbr-shift: -8vh; left: 46%; top: 24%; width: clamp(70px, 6vw, 110px); opacity: 0.6; }
+.dbr-cloud-d { --dbr-shift: -36vh; left: -3%; top: 52%; width: clamp(180px, 20vw, 320px); opacity: 0.55; transform: scaleX(-1); }
+
+.dbr-main-content {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: max(26px, calc((100% - 762px) * 0.04));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  width: min(762px, calc(100% - 32px));
+  transform: translateY(-50%);
+}
+
+.dbr-main-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.dbr-main-title {
+  margin: 0;
+  font-family: var(--font-averia), serif;
+  font-size: clamp(48px, 6.7vw, 96px);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.dbr-main-tagline {
+  margin: 16px 0 0;
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: 0.96px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #eee;
+}
+
+.dbr-main-soon {
+  margin: 0;
+  font-family: var(--font-averia), serif;
+  font-size: clamp(32px, 3.3vw, 48px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: red;
+  white-space: nowrap;
+}
+
+.dbr-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+}
+
+.dbr-ornament-line {
+  width: 34.8%;
+  height: 6px;
+}
+
+.dbr-ornament-star {
+  width: 50px;
+  height: 50px;
+  transform: scaleY(-1);
+}
+
+.dbr-credit {
+  position: absolute;
+  z-index: 1;
+  right: 40px;
+  bottom: 23px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+
+.dbr-credit-rock {
+  width: 23px;
+  height: 30px;
+}
+
+.dbr-credit-eye {
+  width: 51px;
+  height: 26px;
+  align-self: flex-start;
+  margin-top: -16px;
+}
+
+.dbr-credit-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.dbr-credit-text span {
+  font-family: var(--font-averia), serif;
+  font-size: 11px;
+}
+
+.dbr-credit-text strong {
+  font-family: var(--font-vollkorn), serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.48px;
+}
+
+/* ---------- Classes & Disciplines ---------- */
+/* The section glows in the selected discipline's accent (set by dungeon-blitz-r.js); the
+   registered property lets the colour cross-fade. */
+@property --dbr-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e0832b;
+}
+
+.dbr-classes {
+  position: relative;
+  z-index: 1;
+  padding: 72px 0 0;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 52%, color-mix(in srgb, var(--dbr-accent) 34%, #1f140e) 0%, transparent 72%),
+    linear-gradient(to bottom, #2a1a12, #140b08);
+  text-align: center;
+  transition: --dbr-accent 0.7s ease;
+}
+
+
+.dbr-classes-heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(762px, calc(100% - 32px));
+  margin: 0 auto 50px;
+}
+
+.dbr-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 -20px;
+  font-family: var(--font-vollkorn), serif;
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 700;
+  letter-spacing: -1.92px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+
+
+.dbr-classes-intro {
+  margin: 8px 0 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dbr-sand);
+}
+
+.dbr-classes-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 472px 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 616px;
+  padding: 52px 111px 250px;
+  overflow: hidden;
+}
+
+
+.dbr-class-picker {
+  position: relative;
+  justify-self: start;
+  width: 189px;
+  height: 540px;
+}
+
+.dbr-class-thumb {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  box-sizing: border-box;
+  border: 1px solid rgba(234, 192, 107, 0.6) !important;
+  border-radius: 25px;
+  outline: 5px dashed transparent;
+  outline-offset: 3px;
+  transition: border-width 0.25s var(--dbr-spring), outline-color 0.25s ease, transform 0.25s var(--dbr-spring-snappy);
+}
+
+.dbr-class-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.dbr-class-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 20px 10px #000;
+  pointer-events: none;
+}
+
+.dbr-class-thumb:hover {
+  transform: scale(1.05);
+}
+
+.dbr-class-thumb:active {
+  transform: scale(0.97);
+}
+
+.dbr-class-thumb:focus-visible {
+  outline: 3px solid var(--dbr-gold);
+}
+
+.dbr-class-thumb.is-selected {
+  border-width: 9px !important;
+  outline-color: rgba(234, 192, 107, 0.3);
+  transform: none;
+}
+
+.dbr-class-thumb.is-selected:focus-visible {
+  outline: 3px solid var(--dbr-gold);
+}
+
+.dbr-class-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dbr-sand);
+  white-space: nowrap;
+}
+
+.dbr-class-thumb.is-selected .dbr-class-label {
+  top: calc(100% + 14px);
+  color: var(--dbr-cream);
+}
+
+.dbr-class-slot-0 { left: 60px; top: 8px; }
+.dbr-class-slot-1 { left: 0; top: 204px; }
+.dbr-class-slot-2 { left: 60px; top: 400px; }
+
+.dbr-class-showcase {
+  position: relative;
+}
+
+/* Signature: the portrait swaps like a discipline change in-game, a quick settle without bounce. */
+.dbr-class-hero {
+  width: 472px;
+  height: 472px;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: dbr-hero-in 0.35s var(--dbr-spring);
+}
+
+@keyframes dbr-hero-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbr-class-hero {
+    animation: dbr-fade 0.2s linear;
+  }
+
+  @keyframes dbr-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .dbr * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dbr-class-info {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 270px;
+  color: var(--dbr-cream);
+}
+
+.dbr-class-abilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dbr-ability {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--dbr-sand);
+  white-space: nowrap;
+}
+
+.dbr-ability img {
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+}
+
+.dbr-ability img.is-ringed {
+  border: 1px solid var(--dbr-gold);
+  border-radius: 33px;
+  box-sizing: border-box;
+}
+
+.dbr-ability-sep {
+  width: 1px;
+  height: 8px;
+  background: var(--dbr-sand);
+}
+
+/* One size for every discipline, set so the longest name (Shadowstalker) fits the column. */
+.dbr-class-name {
+  margin: 12px 0 4px;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.72;
+  letter-spacing: -0.96px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dbr-cream);
+}
+
+.dbr-class-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 106px;
+  height: 27px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--dbr-rose);
+  border-radius: 48px;
+  box-sizing: border-box;
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: lowercase;
+  color: var(--dbr-rose);
+}
+
+.dbr-class-desc {
+  width: 260px;
+  margin: 10px 0 32px;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+  text-align: center;
+  color: var(--dbr-cream);
+}
+
+.dbr-disciplines {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 270px;
+  height: 91px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 100px;
+  background: #6d6320;
+}
+
+.dbr-disciplines-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  mix-blend-mode: color-dodge;
+}
+
+.dbr-discipline {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  border-radius: 50px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: transform 0.25s var(--dbr-spring-snappy), filter 0.2s ease;
+}
+
+.dbr-discipline:not(.is-selected) {
+  filter: saturate(0.75) brightness(0.85);
+}
+
+.dbr-discipline:hover {
+  transform: scale(1.06);
+  filter: none;
+}
+
+.dbr-discipline:active {
+  transform: scale(0.97);
+}
+
+.dbr-discipline img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dbr-discipline.is-selected {
+  border: 5px solid var(--dbr-gold) !important;
+}
+
+/* ---------- Footer ---------- */
+.dbr-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: -230px;
+  background: linear-gradient(to bottom, transparent 0, transparent 229px, var(--dbr-night) 229px);
+  color: var(--dbr-sand);
+}
+
+/* Layered silhouettes from the game's own parallax art, darker toward the front. */
+.dbr-footer-scenery {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* EB_Cloud*Base art hangs from the sky in-game; flipped, its bumpy edge becomes a skyline. */
+.dbr-footer-scenery img {
+  position: absolute;
+  bottom: -1px;
+  height: auto;
+  transform: scaleY(-1);
+}
+
+.dbr-footer-cloud-back { --dbr-shift: 50px; left: -4%; width: max(56%, 560px); bottom: 34px !important; }
+.dbr-footer-cloud-mid { --dbr-shift: 80px; right: -6%; width: max(62%, 620px); bottom: 14px !important; }
+.dbr-footer-cloud-front { --dbr-shift: 110px; left: 18%; width: max(80%, 800px); }
+
+.dbr-footer-scenery::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  background: var(--dbr-night);
+}
+
+.dbr-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 40px 56px;
+}
+
+.dbr-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 360px;
+}
+
+.dbr-footer-brand p {
+  margin: 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dbr-sand);
+}
+
+.dbr-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 72px;
+}
+
+.dbr-footer-heading {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.48px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.dbr-footer-links li + li {
+  margin-top: 6px;
+}
+
+.dbr-footer-links a {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #c9b9a4;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.dbr-footer-links a:hover {
+  color: var(--dbr-cream);
+  text-decoration: underline;
+}
+
+.dbr-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px 32px;
+  border-top: 1px solid rgba(234, 192, 107, 0.2);
+  font-size: 14px;
+  color: #a8978a;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1100px) {
+  .dbr-classes-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 40px 16px 250px;
+  }
+
+  .dbr-class-picker {
+    justify-self: center;
+    display: flex;
+    gap: 28px;
+    width: auto;
+    height: auto;
+    padding-bottom: 36px;
+  }
+
+  .dbr-class-thumb {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 96px;
+    height: 96px;
+  }
+
+  .dbr-class-hero {
+    width: min(472px, calc(100vw - 32px));
+    height: auto;
+  }
+
+  .dbr-class-info {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .dbr {
+    --dbr-header-h: 128px;
+  }
+
+  .dbr-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    height: auto;
+    gap: 8px 16px;
+    padding: 12px 16px 0;
+  }
+
+  .dbr-nav {
+    order: 3;
+    width: 100%;
+    height: 52px;
+    overflow-x: auto;
+  }
+
+  .dbr-nav ul {
+    gap: 28px;
+  }
+
+  .dbr-nav-item {
+    font-size: 14px;
+  }
+
+  .dbr-nav-bg {
+    width: 110px;
+  }
+
+  .dbr-main {
+    min-height: 780px;
+  }
+
+  .dbr-main-shade {
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.85) 60%);
+  }
+
+  .dbr-main-content {
+    top: auto;
+    bottom: 96px;
+    right: 16px;
+    gap: 32px;
+    transform: none;
+  }
+
+  .dbr-ornament-star {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dbr-ornament-line {
+    width: 30%;
+  }
+
+  .dbr-credit {
+    right: 16px;
+  }
+
+  .dbr-main-title {
+    white-space: nowrap;
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  .dbr-main-tagline {
+    text-wrap: balance;
+  }
+
+  .dbr-cloud-c,
+  .dbr-cloud-d {
+    display: none;
+  }
+
+  .dbr-cloud-a {
+    top: 22%;
+  }
+
+  .dbr-section-title {
+    white-space: normal;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .dbr-footer-inner,
+  .dbr-footer-bottom {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---------- Play: browser and launcher ---------- */
+/* Room for the status and both play options under the title. */
+.dbr-main-content {
+  gap: 28px;
+}
+
+.dbr-main-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  text-align: center;
+}
+
+.dbr-main-status .dbr-main-soon {
+  color: var(--dbr-red);
+}
+
+.dbr-main-status .dbr-main-soon.is-live {
+  color: var(--dbr-gold);
+}
+
+.dbr-main-release a {
+  color: var(--dbr-cream);
+}
+
+.dbr-main-release {
+  margin: 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 15px;
+  color: var(--dbr-sand);
+}
+
+.dbr-play {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.dbr-play-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 220px;
+  padding: 14px 22px 12px;
+  border: 1px solid var(--dbr-gold);
+  border-radius: 4px;
+  background: rgba(20, 11, 8, 0.72);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.2s var(--dbr-spring-snappy);
+}
+
+.dbr-play-btn small {
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: none;
+  color: var(--dbr-sand);
+}
+
+.dbr-play-btn.is-primary {
+  background: var(--dbr-maroon);
+}
+
+.dbr-play-btn:hover {
+  background: rgba(60, 33, 25, 0.9);
+  transform: translateY(-2px);
+}
+
+.dbr-play-btn.is-primary:hover {
+  background: #bd5656;
+}
+
+.dbr-play-btn:active {
+  transform: scale(0.97);
+}
+
+/* Phones and tablets can't run the launcher (dungeon-blitz-r.js). */
+.dbr-play-btn.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.dbr-play-other {
+  margin: -6px 0 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 13px;
+  text-align: center;
+  color: #a8978a;
+}
+
+.dbr-play-other a {
+  color: var(--dbr-sand);
+  text-underline-offset: 3px;
+}
+
+.dbr-play-other a:hover {
+  color: var(--dbr-cream);
+}
+
+@media (max-width: 900px) {
+  /* The hero now holds the play options too, so on narrow screens it flows from under the
+     header instead of being pinned to the bottom (where it would ride up under the nav). */
+  .dbr-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: calc(var(--dbr-header-h) + 24px) 0 120px;
+  }
+
+  .dbr-main-content {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .dbr-play-btn {
+    min-width: 0;
+    flex: 1 1 200px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbr-play-btn {
+    transition: none;
+  }
+}
+
+/* ---------- Phones and small tablets: a compact, solid header ---------- */
+/* One row for the logo and Play Now, then a slim tab row. The header is always solid here
+   (no fade-in), so the page never shows through it, and the active tab is a gold underline
+   instead of the desktop banner, which doesn't fit a narrow row. */
+@media (max-width: 900px) {
+  .dbr {
+    --dbr-header-h: 104px;
+  }
+
+  .dbr-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 60px 44px;
+    gap: 0;
+    height: var(--dbr-header-h);
+    padding: 0 16px;
+  }
+
+  .dbr-header::before {
+    opacity: 1 !important;
+    animation: none !important;
+    background: rgba(20, 11, 8, 0.96);
+  }
+
+  .dbr .dbr-header-bg {
+    display: none;
+  }
+
+  .dbr-header .dbr-logo {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .dbr-header .dbr-logo-mark {
+    filter: invert(0.93) !important;
+    animation: none !important;
+  }
+
+  .dbr-header .dbr-logo {
+    gap: 8px;
+  }
+
+  .dbr-header .dbr-logo img:first-child {
+    width: 40px;
+    height: auto;
+  }
+
+  .dbr-header .dbr-logo img:nth-child(2) {
+    width: 12px;
+    height: auto;
+  }
+
+  .dbr-header .dbr-logo img:last-child {
+    width: 50px;
+    height: auto;
+  }
+
+  .dbr-launch {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .dbr-nav {
+    order: initial;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: auto;
+    height: 44px;
+    margin: 0 -16px;
+    overflow: visible;
+    border-top: 1px solid rgba(234, 192, 107, 0.15);
+  }
+
+  .dbr-nav ul {
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .dbr-nav li {
+    flex: 1;
+  }
+
+  .dbr-nav-item {
+    font-size: 13px;
+    letter-spacing: 0.2px;
+  }
+
+  .dbr .dbr-nav-bg {
+    display: none;
+  }
+
+  .dbr-nav-item::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--dbr-gold);
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.4);
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s var(--dbr-spring);
+  }
+
+  .dbr-nav-item.is-active {
+    color: var(--dbr-cream);
+  }
+
+  .dbr-nav-item.is-active::after {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+
+  .dbr-nav-item.is-soon {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* The mist clouds sat on top of the hero text at this width. */
+  .dbr-sky {
+    display: none;
+  }
+
+  .dbr-classes {
+    padding-top: 56px;
+  }
+
+  .dbr-classes-heading {
+    margin-bottom: 8px;
+  }
+
+  .dbr-classes-stage {
+    padding-top: 24px;
+  }
+
+  .dbr-class-info {
+    width: min(360px, 100%);
+  }
+
+  .dbr-class-desc {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbr-nav-item::after {
+    transition: none;
+  }
+}
+
+/* ---------- Discipline backdrop: the keep tower ---------- */
+.dbr-towers {
+  position: absolute;
+  inset: 0 0 200px;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 48%, #000 40%, transparent 78%);
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 48%, #000 40%, transparent 78%);
+}
+
+.dbr .dbr-tower {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: min(115%, 820px);
+  opacity: 0;
+  filter: saturate(0.85) brightness(0.62);
+  transform: translate(-50%, -50%) scale(1.04);
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s var(--dbr-spring);
+}
+
+.dbr .dbr-tower.is-shown {
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+}
+
+.dbr-classes-stage > :not(.dbr-towers):not(.dbr-sr-only) {
+  position: relative;
+}
+
+.dbr-tower-caption {
+  margin: 14px 0 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  color: rgba(224, 205, 167, 0.7);
+}
+
+.dbr-tower-caption strong {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--dbr-accent) 55%, #ffe0a2);
+}
+
+@media (max-width: 900px) {
+  .dbr-towers {
+    inset: 0 0 230px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 45% at 50% 32%, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse 85% 45% at 50% 32%, #000 35%, transparent 75%);
+  }
+
+  .dbr .dbr-tower {
+    top: 30%;
+    height: auto;
+    width: min(140%, 640px);
+  }
+
+  /* Footer: logo, text and links centred. */
+  .dbr-footer-inner {
+    justify-content: center;
+  }
+
+  .dbr-footer-brand {
+    align-items: center;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .dbr-footer-links {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .dbr-footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbr-classes,
+  .dbr .dbr-tower {
+    transition: none;
+  }
+}
+
+/* ---------- About & FAQ (plain text for players and search engines) ---------- */
+/* The footer's cloud skyline overlaps the section above it by 230px, so that room now sits
+   under the FAQ instead of under the class picker. */
+.dbr-classes-stage {
+  padding-bottom: 72px;
+}
+
+.dbr-towers {
+  bottom: 40px;
+}
+
+.dbr-faq {
+  position: relative;
+  z-index: 1;
+  padding: 88px 24px 260px;
+  background: linear-gradient(to bottom, #140b08, #1b100b 40%, #140b08);
+  color: var(--dbr-sand);
+  text-align: left;
+}
+
+.dbr-faq-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.dbr-faq .dbr-section-title {
+  justify-content: center;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.dbr-faq-lead {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 17px;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--dbr-cream);
+}
+
+.dbr-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+
+.dbr-faq-item h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-vollkorn), serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #fff;
+}
+
+.dbr-faq-item p {
+  margin: 0;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.dbr-faq-item a {
+  color: var(--dbr-cream);
+  text-decoration: underline;
+  text-decoration-color: rgba(234, 192, 107, 0.5);
+  text-underline-offset: 3px;
+}
+
+.dbr-faq-item a:hover {
+  color: #fff;
+  text-decoration-color: var(--dbr-gold);
+}
+
+.dbr-footer-credit {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 28px;
+  font-family: var(--font-roboto-serif), serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7f7066;
+}
+
+@media (max-width: 1100px) {
+  .dbr-classes-stage {
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dbr-towers {
+    bottom: 40px;
+  }
+
+  .dbr-faq {
+    padding: 64px 16px 250px;
+  }
+
+  .dbr-faq-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .dbr-faq-lead {
+    margin-bottom: 36px;
+    font-size: 16px;
+  }
+
+  .dbr-footer-credit {
+    padding: 0 16px 24px;
+    text-align: center;
+  }
+}
