@@ -358,6 +358,104 @@ li a {
   transform: translate(-50%, 8px) scale(1) rotate(7deg);
 }
 
+.dbr-runner {
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
+  transform: translate(-50%, -50%) scale(0.18);
+  transform-origin: 50% 100%;
+}
+
+.dbr-runner--rogue {
+  z-index: 2;
+  width: 138px;
+}
+
+.dbr-runner--mage {
+  width: 94px;
+}
+
+.dbr-runner--paladin {
+  z-index: 3;
+  width: 84px;
+}
+
+.project-item--dungeon a:hover ~ .dbr-runner--rogue,
+.project-item--dungeon a:focus-visible ~ .dbr-runner--rogue,
+.project-item--dungeon:focus-within .dbr-runner--rogue {
+  opacity: 1;
+  transform: translate(-148px, -112px) scale(1) rotate(-5deg);
+}
+
+.project-item--dungeon a:hover ~ .dbr-runner--mage,
+.project-item--dungeon a:focus-visible ~ .dbr-runner--mage,
+.project-item--dungeon:focus-within .dbr-runner--mage {
+  opacity: 1;
+  transform: translate(-52px, -134px) scale(1) rotate(3deg);
+}
+
+.project-item--dungeon a:hover ~ .dbr-runner--paladin,
+.project-item--dungeon a:focus-visible ~ .dbr-runner--paladin,
+.project-item--dungeon:focus-within .dbr-runner--paladin {
+  opacity: 1;
+  transform: translate(38px, -119px) scale(1) rotate(5deg);
+}
+
+.yin-zzz {
+  top: -58px;
+  left: 50%;
+  z-index: 3;
+  padding: 8px 13px 7px;
+  border: 3px solid #ffffff;
+  border-radius: 999px 999px 999px 8px;
+  background: #fffef0;
+  color: #1b1b1b;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.18),
+    0 12px 24px rgba(0, 0, 0, 0.26);
+  font-family: var(--font-garamond);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, 42px) scale(0.2) rotate(12deg);
+}
+
+.yin-gamepad {
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 8px 12px rgba(0, 0, 0, 0.26));
+  transform: translate(-50%, -50%) scale(0.18);
+}
+
+.project-item--yin a:hover ~ .yin-zzz,
+.project-item--yin a:focus-visible ~ .yin-zzz,
+.project-item--yin:focus-within .yin-zzz {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1) rotate(-8deg);
+}
+
+.project-item--yin a:hover ~ .yin-gamepad,
+.project-item--yin a:focus-visible ~ .yin-gamepad,
+.project-item--yin:focus-within .yin-gamepad {
+  opacity: 1;
+  transform: translate(-50%, 33px) scale(1) rotate(8deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hover-part {
     transition: opacity 1ms ease;
