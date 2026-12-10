@@ -311,8 +311,13 @@ body.nf {
   }
 
   .nf-status {
-    top: 14px;
-    bottom: auto;
+    left: 12px;
+    bottom: 12px;
+    max-width: 104px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    line-height: 1.35;
+    text-align: center;
   }
 }
 
