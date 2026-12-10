@@ -360,7 +360,8 @@ li a {
 
 .dbr-runner {
   left: 50%;
-  top: 50%;
+  top: auto;
+  bottom: 100%;
   z-index: 1;
   filter:
     drop-shadow(2px 0 0 #ffffff)
@@ -368,20 +369,26 @@ li a {
     drop-shadow(0 2px 0 #ffffff)
     drop-shadow(0 -2px 0 #ffffff)
     drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
-  transform: translate(-50%, -50%) scale(0.18);
+  transform: translate(-50%, 24%) scale(0.18);
   transform-origin: 50% 100%;
 }
 
 .dbr-runner--rogue {
+  left: calc(50% - 79px);
+  bottom: calc(100% - 3px);
   z-index: 2;
   width: 138px;
 }
 
 .dbr-runner--mage {
+  left: calc(50% - 5px);
+  bottom: calc(100% - 3px);
   width: 94px;
 }
 
 .dbr-runner--paladin {
+  left: calc(50% + 80px);
+  bottom: calc(100% - 2px);
   z-index: 3;
   width: 84px;
 }
@@ -390,21 +397,21 @@ li a {
 .project-item--dungeon a:focus-visible ~ .dbr-runner--rogue,
 .project-item--dungeon:focus-within .dbr-runner--rogue {
   opacity: 1;
-  transform: translate(-148px, -112px) scale(1) rotate(-5deg);
+  transform: translate(-50%, 0) scale(1) rotate(-5deg);
 }
 
 .project-item--dungeon a:hover ~ .dbr-runner--mage,
 .project-item--dungeon a:focus-visible ~ .dbr-runner--mage,
 .project-item--dungeon:focus-within .dbr-runner--mage {
   opacity: 1;
-  transform: translate(-52px, -134px) scale(1) rotate(3deg);
+  transform: translate(-50%, 0) scale(1) rotate(3deg);
 }
 
 .project-item--dungeon a:hover ~ .dbr-runner--paladin,
 .project-item--dungeon a:focus-visible ~ .dbr-runner--paladin,
 .project-item--dungeon:focus-within .dbr-runner--paladin {
   opacity: 1;
-  transform: translate(38px, -119px) scale(1) rotate(5deg);
+  transform: translate(-50%, 0) scale(1) rotate(5deg);
 }
 
 .yin-zzz {
