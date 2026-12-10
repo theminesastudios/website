@@ -1,29 +1,39 @@
 (() => {
   const game = document.getElementById("game");
-  const world = document.getElementById("world");
-  const sprite = document.getElementById("playerSprite");
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
   const status = document.getElementById("status");
 
   const SEGMENT = 1200;
   const MOVE_SPEED = 310;
   const JUMP_SPEED = 760;
   const GRAVITY = -1900;
-  const sources = {
-    idle: "/assets/404/paladin-idle.webp",
-    run: "/assets/stickers/paladin-run.webp",
-    jump: "/assets/404/paladin-jump.webp",
-    fall: "/assets/404/paladin-fall.webp",
-  };
-  const spriteHeights = {
-    idle: 116,
-    run: 116,
-    jump: 94,
-    fall: 116,
+  const sprites = {
+    idle: {
+      src: "/assets/404/paladin-idle.webp",
+      height: 116,
+      crop: [5, 3, 199, 279],
+    },
+    run: {
+      src: "/assets/stickers/paladin-run.webp",
+      height: 116,
+      crop: [4, 4, 282, 326],
+    },
+    jump: {
+      src: "/assets/404/paladin-jump.webp",
+      height: 104,
+      crop: [2, 2, 225, 205],
+    },
+    fall: {
+      src: "/assets/404/paladin-fall.webp",
+      height: 116,
+      crop: [3, 3, 224, 267],
+    },
   };
 
-  Object.values(sources).forEach((src) => {
-    const img = new Image();
-    img.src = src;
+  Object.values(sprites).forEach((meta) => {
+    meta.image = new Image();
+    meta.image.src = meta.src;
   });
 
   const keys = { left: false, right: false, jump: false };
@@ -41,44 +51,27 @@
 
   let width = 0;
   let height = 0;
+  let roadHeight = 78;
   let groundY = 0;
   let cameraX = 0;
   let lastTime = 0;
   let won = false;
   const segments = new Map();
-
   const obstacleTypes = ["rock", "stump", "bramble"];
 
-  function createElement(object) {
-    if (object.type === "home") {
-      const link = document.createElement("a");
-      link.className = "nf-home";
-      link.href = "/index.html";
-      link.textContent = "Home";
-      link.setAttribute("aria-label", "Home");
-      object.el = link;
-    } else {
-      const el = document.createElement("div");
-      el.className = object.type === "platform"
-        ? "nf-platform"
-        : `nf-obstacle nf-obstacle--${object.kind}`;
-      object.el = el;
-    }
-    object.el.style.width = `${object.w}px`;
-    object.el.style.height = `${object.h}px`;
-    world.appendChild(object.el);
+  function clamp(min, value, max) {
+    return Math.max(min, Math.min(value, max));
   }
 
-  function addObject(list, object) {
-    createElement(object);
-    list.push(object);
+  function positiveModulo(value, divisor) {
+    return ((value % divisor) + divisor) % divisor;
   }
 
   function buildSegment(segment) {
     const base = segment * SEGMENT;
     const list = [];
 
-    addObject(list, {
+    list.push({
       type: "obstacle",
       kind: obstacleTypes[Math.abs(segment) % obstacleTypes.length],
       x: base + 270,
@@ -86,7 +79,7 @@
       w: 62,
       h: 46,
     });
-    addObject(list, {
+    list.push({
       type: "obstacle",
       kind: obstacleTypes[Math.abs(segment + 1) % obstacleTypes.length],
       x: base + 710,
@@ -94,17 +87,16 @@
       w: 50,
       h: 58,
     });
-
-    addObject(list, { type: "platform", x: base + 430, y: 62, w: 170, h: 18 });
-    addObject(list, { type: "platform", x: base + 620, y: 132, w: 170, h: 18 });
-    addObject(list, { type: "platform", x: base + 810, y: 202, w: 190, h: 18 });
+    list.push({ type: "platform", x: base + 430, y: 62, w: 170, h: 18 });
+    list.push({ type: "platform", x: base + 620, y: 132, w: 170, h: 18 });
+    list.push({ type: "platform", x: base + 810, y: 202, w: 190, h: 18 });
 
     if (segment % 2 === 0) {
-      addObject(list, { type: "home", x: base + 872, y: 220, w: 96, h: 52 });
+      list.push({ type: "home", x: base + 872, y: 220, w: 96, h: 52 });
     }
 
     if (segment % 3 === 1) {
-      addObject(list, {
+      list.push({
         type: "obstacle",
         kind: "rock",
         x: base + 1060,
@@ -115,13 +107,6 @@
     }
 
     segments.set(segment, list);
-  }
-
-  function removeSegment(segment) {
-    const list = segments.get(segment);
-    if (!list) return;
-    list.forEach((object) => object.el.remove());
-    segments.delete(segment);
   }
 
   function eachObject(callback) {
@@ -135,7 +120,7 @@
       if (!segments.has(segment)) buildSegment(segment);
     }
     [...segments.keys()].forEach((segment) => {
-      if (segment < first - 1 || segment > last + 1) removeSegment(segment);
+      if (segment < first - 1 || segment > last + 1) segments.delete(segment);
     });
   }
 
@@ -153,9 +138,14 @@
   function resize() {
     width = game.clientWidth;
     height = game.clientHeight;
-    groundY = height - 76;
+    roadHeight = clamp(70, height * 0.12, 104);
+    groundY = height - roadHeight;
+
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ensureSegments();
-    render();
   }
 
   function jump() {
@@ -219,42 +209,233 @@
     ensureSegments();
   }
 
-  function render() {
-    document.querySelectorAll("[data-parallax]").forEach((layer) => {
-      const speed = Number(layer.dataset.parallax);
-      layer.style.backgroundPositionX = `${-cameraX * speed}px`;
-    });
+  function tile(tileWidth, parallax, drawTile) {
+    const offset = cameraX * parallax;
+    const start = -positiveModulo(offset, tileWidth);
+    for (let x = start - tileWidth; x < width + tileWidth; x += tileWidth) {
+      drawTile(Math.round(x));
+    }
+  }
 
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function drawMessage() {
+    const size = clamp(20, width / 28, 46);
+    const lines = width < 720
+      ? ["YOU ARE OUT OF", "THE PLACE? GO HOME", "YOU MIGHT HAVE ENTERED", "A PIXELATED WORLD."]
+      : ["YOU ARE OUT OF THE PLACE? GO HOME", "YOU MIGHT HAVE ENTERED A PIXELATED WORLD."];
+    ctx.save();
+    ctx.globalAlpha = 0.15;
+    ctx.fillStyle = "#535353";
+    ctx.font = `700 ${size}px "Spline Sans Mono", monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const top = clamp(116, height * 0.2, 210);
+    lines.forEach((line, index) => {
+      ctx.fillText(line, width / 2, top + index * size * 1.22);
+    });
+    ctx.restore();
+  }
+
+  function drawClouds() {
+    tile(360, 0.12, (x) => {
+      const y = clamp(70, height * 0.12, 120);
+      rect(x + 68, y + 20, 56, 16, "#d7d7d7");
+      rect(x + 84, y + 4, 48, 16, "#d7d7d7");
+      rect(x + 116, y + 20, 48, 16, "#d7d7d7");
+      rect(x + 264, y + 58, 44, 12, "#d7d7d7");
+      rect(x + 280, y + 46, 36, 12, "#d7d7d7");
+      rect(x + 308, y + 58, 32, 12, "#d7d7d7");
+    });
+  }
+
+  function drawMountains() {
+    tile(560, 0.25, (x) => {
+      const base = groundY + 4;
+      rect(x, base - 24, 28, 24, "rgba(201,201,201,0.74)");
+      rect(x + 28, base - 44, 24, 44, "rgba(201,201,201,0.74)");
+      rect(x + 52, base - 64, 24, 64, "rgba(201,201,201,0.74)");
+      rect(x + 76, base - 84, 24, 84, "rgba(201,201,201,0.74)");
+      rect(x + 100, base - 64, 24, 64, "rgba(201,201,201,0.74)");
+      rect(x + 124, base - 44, 24, 44, "rgba(201,201,201,0.74)");
+      rect(x + 148, base - 24, 28, 24, "rgba(201,201,201,0.74)");
+      rect(x + 72, base - 86, 32, 12, "#f8f8f8");
+
+      rect(x + 190, base - 32, 32, 32, "rgba(171,171,171,0.58)");
+      rect(x + 222, base - 56, 28, 56, "rgba(171,171,171,0.58)");
+      rect(x + 250, base - 80, 28, 80, "rgba(171,171,171,0.58)");
+      rect(x + 278, base - 104, 28, 104, "rgba(171,171,171,0.58)");
+      rect(x + 306, base - 80, 28, 80, "rgba(171,171,171,0.58)");
+      rect(x + 334, base - 56, 28, 56, "rgba(171,171,171,0.58)");
+      rect(x + 362, base - 32, 32, 32, "rgba(171,171,171,0.58)");
+      rect(x + 278, base - 106, 34, 12, "#f8f8f8");
+    });
+  }
+
+  function drawTrees() {
+    tile(360, 0.45, (x) => {
+      const base = groundY + 4;
+      const color = "rgba(102,108,104,0.48)";
+      [[58, 78], [236, 62]].forEach(([tx, th]) => {
+        rect(x + tx, base - th, 10, th, color);
+        rect(x + tx - 16, base - th + 18, 16, 8, color);
+        rect(x + tx - 22, base - th + 6, 8, 20, color);
+        rect(x + tx + 10, base - th + 28, 18, 8, color);
+        rect(x + tx + 22, base - th + 14, 8, 22, color);
+      });
+    });
+  }
+
+  function drawRoad() {
+    rect(0, groundY, width, roadHeight, "#e3e3e3");
+    rect(0, groundY, width, 4, "#535353");
+    rect(0, groundY + 4, width, 10, "#f4f4f4");
+    tile(120, 1, (x) => {
+      rect(x + 8, groundY + 32, 28, 6, "rgba(83,83,83,0.42)");
+      rect(x + 68, groundY + 44, 20, 5, "rgba(83,83,83,0.42)");
+      rect(x + 98, groundY + 24, 12, 5, "rgba(83,83,83,0.42)");
+      rect(x + 30, groundY + 58, 14, 5, "rgba(83,83,83,0.42)");
+    });
+  }
+
+  function drawPlatform(x, y, w, h) {
+    rect(x + 5, y + 6, w, h, "rgba(0,0,0,0.16)");
+    rect(x, y, w, h, "#969696");
+    for (let block = 0; block < w; block += 24) {
+      rect(x + block, y, Math.min(12, w - block), h, "#a8a8a8");
+    }
+    rect(x, y, w, 4, "#c7c7c7");
+    rect(x, y + h - 4, w, 4, "#5f5f5f");
+    for (let dash = x + 12; dash < x + w - 12; dash += 14) {
+      rect(dash, y + 7, 7, 3, "rgba(83,83,83,0.56)");
+    }
+  }
+
+  function drawObstacle(object, x, y) {
+    const w = object.w;
+    const h = object.h;
+    rect(x + 5, y + 6, w, h, "rgba(0,0,0,0.16)");
+    if (object.kind === "stump") {
+      rect(x, y + 5, w, h - 5, "#6f5138");
+      for (let stripe = 0; stripe < w; stripe += 20) {
+        rect(x + stripe, y + 5, Math.min(10, w - stripe), h - 5, "#8a6a4d");
+      }
+      rect(x + 4, y, w - 8, 8, "#b18a62");
+      rect(x + w - 8, y + 8, 8, h - 8, "rgba(0,0,0,0.18)");
+      return;
+    }
+    if (object.kind === "bramble") {
+      rect(x, y + Math.floor(h * 0.42), w, Math.ceil(h * 0.58), "#3e5544");
+      rect(x + 8, y + Math.floor(h * 0.24), w - 16, Math.floor(h * 0.34), "#3e5544");
+      rect(x + 18, y, Math.max(12, w - 36), Math.floor(h * 0.34), "#3e5544");
+      for (let stripe = 0; stripe < w; stripe += 20) {
+        rect(x + stripe, y + Math.floor(h * 0.42), Math.min(10, w - stripe), Math.ceil(h * 0.58), "#526b58");
+      }
+      rect(x + 8, y + 10, 8, 8, "rgba(255,255,255,0.14)");
+      return;
+    }
+    rect(x, y + 14, w, h - 14, "#777777");
+    rect(x + 8, y + 6, w - 16, h - 6, "#777777");
+    rect(x + 18, y, w - 36, h, "#777777");
+    rect(x + 8, y + 8, 12, 10, "#999999");
+    rect(x + w - 14, y + h - 16, 8, 8, "#555555");
+  }
+
+  function drawHome(object, x, y) {
+    const pulse = 1 + Math.sin(performance.now() / 180) * 0.04;
+    rect(x + 7, y + 8, object.w, object.h, "rgba(0,0,0,0.22)");
+    rect(x - 3, y - 3, object.w + 6, object.h + 6, "#ffffff");
+    rect(x, y, object.w, object.h, "#090909");
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,0.78)";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([7, 6]);
+    ctx.globalAlpha = 0.65 + Math.sin(performance.now() / 180) * 0.2;
+    ctx.strokeRect(
+      x - 9 * pulse,
+      y - 9 * pulse,
+      object.w + 18 * pulse,
+      object.h + 18 * pulse,
+    );
+    ctx.restore();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 12px \"Spline Sans Mono\", monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("HOME", x + object.w / 2, y + object.h / 2 + 1);
+  }
+
+  function drawObjects() {
     eachObject((object) => {
       const x = object.x - cameraX;
       const y = groundY - object.y - object.h;
-      object.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (x + object.w < -40 || x > width + 40) return;
+      if (object.type === "platform") drawPlatform(x, y, object.w, object.h);
+      if (object.type === "obstacle") drawObstacle(object, x, y);
+      if (object.type === "home") drawHome(object, x, y);
     });
+  }
 
+  function updateSpriteState() {
     const moving = Math.abs(player.vx) > 32 && (keys.left || keys.right);
-    const state = !player.grounded
+    player.state = !player.grounded
       ? (player.vy > 0 ? "jump" : "fall")
       : moving
         ? "run"
         : "idle";
-    if (state !== player.state) {
-      player.state = state;
-      sprite.src = sources[state];
-      sprite.style.height = `${spriteHeights[state]}px`;
-    }
+  }
 
-    const spriteHeight = spriteHeights[player.state] || 116;
-    const spriteWidth = sprite.clientWidth || 100;
-    const x = player.x - cameraX - (spriteWidth - player.w) / 2;
-    const y = groundY - player.y - spriteHeight;
-    sprite.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${player.face})`;
+  function drawPlayer() {
+    updateSpriteState();
+    const meta = sprites[player.state];
+    const image = meta.image;
+    if (!image.complete || !image.naturalWidth) return;
+
+    const [sx, sy, sw, sh] = meta.crop;
+    const scale = clamp(0.82, height / 560, 1);
+    const displayHeight = meta.height * scale;
+    const displayWidth = displayHeight * (sw / sh);
+    const bottom = groundY - player.y;
+    const centerX = player.x - cameraX + player.w / 2;
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.translate(centerX, bottom);
+    ctx.scale(player.face, 1);
+    ctx.drawImage(
+      image,
+      sx,
+      sy,
+      sw,
+      sh,
+      -displayWidth / 2,
+      -displayHeight,
+      displayWidth,
+      displayHeight,
+    );
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    rect(0, 0, width, height, "#eeeeee");
+    drawMessage();
+    drawClouds();
+    drawMountains();
+    drawTrees();
+    drawRoad();
+    drawObjects();
+    drawPlayer();
   }
 
   function reachHome() {
     if (won) return;
     won = true;
     status.textContent = "Home reached — heading back…";
-    game.classList.add("nf-game--won");
     window.setTimeout(() => {
       window.location.href = "/index.html";
     }, 520);
@@ -307,9 +488,25 @@
     button.addEventListener("pointercancel", () => press(false));
   });
 
+  game.addEventListener("click", (event) => {
+    const clickX = event.clientX;
+    const clickY = event.clientY;
+    let hitHome = false;
+    eachObject((object) => {
+      if (object.type !== "home") return;
+      const x = object.x - cameraX;
+      const y = groundY - object.y - object.h;
+      if (clickX >= x && clickX <= x + object.w && clickY >= y && clickY <= y + object.h) {
+        hitHome = true;
+      }
+    });
+    if (hitHome) window.location.href = "/index.html";
+  });
+
   game.addEventListener("pointerdown", () => game.focus({ preventScroll: true }));
   window.addEventListener("resize", resize);
 
   resize();
+  game.focus({ preventScroll: true });
   window.requestAnimationFrame(frame);
 })();
