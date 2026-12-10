@@ -15,19 +15,19 @@
       crop: [5, 3, 199, 279],
     },
     run: {
-      src: "/assets/stickers/paladin-run.webm",
+      src: "/assets/stickers/paladin-run.webm?v=2",
       height: 116,
       crop: [4, 4, 282, 326],
       video: true,
     },
     jump: {
-      src: "/assets/404/paladin-jump.webm",
+      src: "/assets/404/paladin-jump.webm?v=2",
       height: 94,
       crop: [2, 2, 225, 205],
       video: true,
     },
     fall: {
-      src: "/assets/404/paladin-fall.webm",
+      src: "/assets/404/paladin-fall.webm?v=2",
       height: 116,
       crop: [3, 3, 224, 267],
       video: true,
@@ -50,14 +50,10 @@
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
-    video.autoplay = true;
     video.preload = "auto";
     video.disablePictureInPicture = true;
     mediaCache.appendChild(video);
     meta.media = video;
-    const play = () => video.play().catch(() => {});
-    video.addEventListener("canplay", play, { once: true });
-    play();
   });
 
   const keys = { left: false, right: false, jump: false };
@@ -410,7 +406,16 @@
       : moving
         ? "run"
         : "idle";
+    if (state === player.state) return;
+
+    const previous = sprites[player.state];
+    if (previous.video) previous.media.pause();
     player.state = state;
+
+    const active = sprites[player.state];
+    if (!active.video) return;
+    active.media.currentTime = 0;
+    active.media.play().catch(() => {});
   }
 
   function drawPlayer() {
