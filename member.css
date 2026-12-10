@@ -496,15 +496,6 @@ a.m-chip:hover .m-chip__icon {
   overflow: hidden;
   border-radius: 24px;
   background: #000;
-  transition: transform 0.6s var(--m-spring-pop);
-}
-
-.m-shot:nth-child(odd):hover {
-  transform: rotate(-1.2deg) translateY(-4px);
-}
-
-.m-shot:nth-child(even):hover {
-  transform: rotate(1.2deg) translateY(-4px);
 }
 
 .m-shot__frame {
@@ -543,7 +534,6 @@ a.m-chip:hover .m-chip__icon {
 
 .m-vt-in .m-shot__img {
   opacity: 1;
-  transition: none;
 }
 
 .m-shot:hover .m-shot__img {
