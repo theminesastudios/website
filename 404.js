@@ -15,31 +15,49 @@
       crop: [5, 3, 199, 279],
     },
     run: {
-      src: "/assets/404/paladin-run-sheet.webp",
+      src: "/assets/stickers/paladin-run.webm",
       height: 116,
       crop: [4, 4, 282, 326],
-      frameWidth: 290,
-      frames: 16,
+      video: true,
     },
     jump: {
-      src: "/assets/404/paladin-jump-sheet.webp",
-      height: 104,
+      src: "/assets/404/paladin-jump.webm",
+      height: 94,
       crop: [2, 2, 225, 205],
-      frameWidth: 230,
-      frames: 16,
+      video: true,
     },
     fall: {
-      src: "/assets/404/paladin-fall-sheet.webp",
+      src: "/assets/404/paladin-fall.webm",
       height: 116,
       crop: [3, 3, 224, 267],
-      frameWidth: 230,
-      frames: 16,
+      video: true,
     },
   };
 
+  const mediaCache = document.createElement("div");
+  mediaCache.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+  game.appendChild(mediaCache);
+
   Object.values(sprites).forEach((meta) => {
-    meta.image = new Image();
-    meta.image.src = meta.src;
+    if (!meta.video) {
+      meta.media = new Image();
+      meta.media.src = meta.src;
+      return;
+    }
+    const video = document.createElement("video");
+    video.src = meta.src;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.preload = "auto";
+    video.disablePictureInPicture = true;
+    mediaCache.appendChild(video);
+    meta.media = video;
+    const play = () => video.play().catch(() => {});
+    video.addEventListener("canplay", play, { once: true });
+    play();
   });
 
   const keys = { left: false, right: false, jump: false };
@@ -61,7 +79,6 @@
   let groundY = 0;
   let cameraX = 0;
   let lastTime = 0;
-  let stateStartedAt = 0;
   let won = false;
   const segments = new Map();
   const obstacleTypes = ["rock", "stump", "bramble"];
@@ -393,23 +410,23 @@
       : moving
         ? "run"
         : "idle";
-    if (state !== player.state) {
-      player.state = state;
-      stateStartedAt = performance.now();
-    }
+    player.state = state;
   }
 
   function drawPlayer() {
     updateSpriteState();
     const meta = sprites[player.state];
-    const image = meta.image;
-    if (!image.complete || !image.naturalWidth) return;
+    const media = meta.media;
+    const ready = meta.video
+      ? media.readyState >= 2
+      : media.complete && media.naturalWidth;
+    if (!ready) return;
 
-    const [cropX, sy, sw, sh] = meta.crop;
-    const frame = meta.frames
-      ? Math.floor(((performance.now() - stateStartedAt) / 80) % meta.frames)
-      : 0;
-    const sx = cropX + frame * (meta.frameWidth || 0);
+    if (player.state === "run") {
+      media.playbackRate = clamp(0.55, Math.abs(player.vx) / MOVE_SPEED * 1.6, 1.6);
+    }
+
+    const [sx, sy, sw, sh] = meta.crop;
     const scale = clamp(0.82, height / 560, 1);
     const displayHeight = meta.height * scale;
     const displayWidth = displayHeight * (sw / sh);
@@ -422,7 +439,7 @@
     ctx.translate(centerX, bottom);
     ctx.scale(player.face, 1);
     ctx.drawImage(
-      image,
+      media,
       sx,
       sy,
       sw,
