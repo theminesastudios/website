@@ -14,6 +14,12 @@
     jump: "/assets/404/paladin-jump.webp",
     fall: "/assets/404/paladin-fall.webp",
   };
+  const spriteHeights = {
+    idle: 116,
+    run: 116,
+    jump: 94,
+    fall: 116,
+  };
 
   Object.values(sources).forEach((src) => {
     const img = new Image();
@@ -225,12 +231,6 @@
       object.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     });
 
-    const spriteHeight = 116;
-    const spriteWidth = sprite.clientWidth || 100;
-    const x = player.x - cameraX - (spriteWidth - player.w) / 2;
-    const y = groundY - player.y - spriteHeight;
-    sprite.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${player.face})`;
-
     const moving = Math.abs(player.vx) > 32 && (keys.left || keys.right);
     const state = !player.grounded
       ? (player.vy > 0 ? "jump" : "fall")
@@ -240,7 +240,14 @@
     if (state !== player.state) {
       player.state = state;
       sprite.src = sources[state];
+      sprite.style.height = `${spriteHeights[state]}px`;
     }
+
+    const spriteHeight = spriteHeights[player.state] || 116;
+    const spriteWidth = sprite.clientWidth || 100;
+    const x = player.x - cameraX - (spriteWidth - player.w) / 2;
+    const y = groundY - player.y - spriteHeight;
+    sprite.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${player.face})`;
   }
 
   function reachHome() {

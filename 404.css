@@ -72,10 +72,10 @@ body.nf {
   position: relative;
   height: clamp(430px, 58vh, 560px);
   overflow: hidden;
-  border: 3px solid var(--nf-ink);
-  border-radius: 28px;
-  background: #9cc7ff;
-  box-shadow: 12px 12px 0 rgba(114, 84, 249, 0.28);
+  border: 4px solid var(--nf-ink);
+  border-radius: 0;
+  background: #eeeeee;
+  box-shadow: 12px 12px 0 rgba(83, 83, 83, 0.26);
   cursor: crosshair;
   isolation: isolate;
   outline: none;
@@ -87,7 +87,7 @@ body.nf {
   box-shadow:
     0 0 0 4px #ffffff,
     0 0 0 8px var(--nf-violet),
-    12px 12px 0 rgba(114, 84, 249, 0.28);
+    12px 12px 0 rgba(83, 83, 83, 0.26);
 }
 
 .nf-layer {
@@ -98,15 +98,30 @@ body.nf {
 
 .nf-sky {
   z-index: 0;
-  background:
-    radial-gradient(circle at 82% 16%, rgba(255, 254, 240, 0.95) 0 34px, rgba(255, 254, 240, 0.28) 35px 58px, transparent 59px),
-    linear-gradient(180deg, #8fbdff 0%, #c9ddff 48%, #f3cf9a 100%);
+  background: #eeeeee;
+}
+
+.nf-pixel-message {
+  position: absolute;
+  left: 50%;
+  top: 13%;
+  z-index: 1;
+  width: min(760px, 86%);
+  color: rgba(83, 83, 83, 0.2);
+  font-size: clamp(22px, 4.2vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  pointer-events: none;
+  text-align: center;
+  text-transform: uppercase;
+  transform: translateX(-50%);
 }
 
 .nf-clouds {
   z-index: 1;
-  opacity: 0.84;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Cg fill='%23ffffff' fill-opacity='.82'%3E%3Cellipse cx='86' cy='52' rx='42' ry='19'/%3E%3Cellipse cx='119' cy='43' rx='34' ry='25'/%3E%3Cellipse cx='151' cy='55' rx='42' ry='17'/%3E%3Cellipse cx='278' cy='79' rx='35' ry='15'/%3E%3Cellipse cx='304' cy='70' rx='27' ry='21'/%3E%3Cellipse cx='330' cy='81' rx='32' ry='14'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Cg fill='%23d7d7d7'%3E%3Crect x='68' y='48' width='56' height='16'/%3E%3Crect x='84' y='32' width='48' height='16'/%3E%3Crect x='116' y='48' width='48' height='16'/%3E%3Crect x='264' y='76' width='44' height='12'/%3E%3Crect x='280' y='64' width='36' height='12'/%3E%3Crect x='308' y='76' width='32' height='12'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-size: 360px 120px;
 }
@@ -116,7 +131,7 @@ body.nf {
   top: auto;
   height: 220px;
   bottom: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='220' viewBox='0 0 560 220'%3E%3Cpath d='M0 220 118 64l55 73 72-106 116 189Z' fill='%237254f9' fill-opacity='.26'/%3E%3Cpath d='M168 220 304 38l62 88 52-57 142 151Z' fill='%230057ff' fill-opacity='.18'/%3E%3Cpath d='M92 138 118 64l28 37-22-7Zm222-11 52-57 29 31-34-12Z' fill='%23fffef0' fill-opacity='.72'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='220' viewBox='0 0 560 220'%3E%3Cpath d='M0 220v-24h28v-20h24v-20h24v-20h24v20h24v20h24v20h28v24Z' fill='%23c9c9c9' fill-opacity='.74'/%3E%3Cpath d='M190 220v-32h32v-24h28v-24h28v-24h28v24h28v24h28v24h32v32Z' fill='%23ababab' fill-opacity='.58'/%3E%3Cg fill='%23f8f8f8'%3E%3Crect x='88' y='120' width='24' height='16'/%3E%3Crect x='292' y='104' width='28' height='16'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: bottom left;
   background-size: 560px 220px;
@@ -127,7 +142,7 @@ body.nf {
   top: auto;
   height: 165px;
   bottom: 34px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='165' viewBox='0 0 300 165'%3E%3Cg fill='%232b5546' fill-opacity='.72'%3E%3Cpath d='M50 165V99l-30 19 39-75 15 29 14-29 39 75-30-19v66Z'/%3E%3Cpath d='M163 165v-49l-23 14 30-58 12 22 11-22 30 58-23-14v49Z'/%3E%3Cpath d='M249 165v-58l-26 16 34-67 13 25 13-25 34 67-26-16v58Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='165' viewBox='0 0 300 165'%3E%3Cg fill='%23666c68' fill-opacity='.72'%3E%3Crect x='52' y='72' width='14' height='93'/%3E%3Crect x='34' y='94' width='18' height='12'/%3E%3Crect x='34' y='82' width='12' height='24'/%3E%3Crect x='66' y='106' width='20' height='12'/%3E%3Crect x='74' y='94' width='12' height='24'/%3E%3Crect x='158' y='94' width='12' height='71'/%3E%3Crect x='144' y='112' width='14' height='10'/%3E%3Crect x='144' y='102' width='10' height='20'/%3E%3Crect x='170' y='122' width='16' height='10'/%3E%3Crect x='176' y='112' width='10' height='20'/%3E%3Crect x='244' y='66' width='16' height='99'/%3E%3Crect x='226' y='92' width='18' height='12'/%3E%3Crect x='226' y='80' width='12' height='24'/%3E%3Crect x='260' y='104' width='20' height='12'/%3E%3Crect x='268' y='92' width='12' height='24'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: bottom left;
   background-size: 300px 165px;
@@ -138,13 +153,10 @@ body.nf {
   top: auto;
   height: 78px;
   bottom: 0;
-  border-top: 3px solid rgba(0, 0, 0, 0.32);
-  background:
-    radial-gradient(ellipse at 18px 16px, rgba(255, 255, 255, 0.13) 0 3px, transparent 4px),
-    radial-gradient(ellipse at 72px 45px, rgba(0, 0, 0, 0.16) 0 4px, transparent 5px),
-    linear-gradient(180deg, #75655a 0%, var(--nf-road) 48%, #372f2b 100%);
-  background-size: 120px 78px, 140px 78px, auto;
+  border-top: 4px solid #535353;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='78' viewBox='0 0 120 78'%3E%3Crect width='120' height='78' fill='%23e3e3e3'/%3E%3Crect width='120' height='10' fill='%23f4f4f4'/%3E%3Cg fill='%23535353' fill-opacity='.42'%3E%3Crect x='8' y='32' width='28' height='6'/%3E%3Crect x='68' y='44' width='20' height='5'/%3E%3Crect x='98' y='24' width='12' height='5'/%3E%3Crect x='30' y='58' width='14' height='5'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat-x;
+  background-size: 120px 78px;
 }
 
 .nf-world,
@@ -164,12 +176,13 @@ body.nf {
 
 .nf-platform {
   height: 18px;
-  border: 2px solid #2a1c13;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #b99062 0%, #7b5031 100%);
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, #a3a3a3 0 12px, #8f8f8f 12px 24px);
   box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.28),
-    0 9px 0 -4px rgba(0, 0, 0, 0.24);
+    inset 0 4px 0 #c7c7c7,
+    inset 0 -4px 0 #5f5f5f,
+    6px 6px 0 rgba(0, 0, 0, 0.16);
 }
 
 .nf-platform::after {
@@ -177,48 +190,56 @@ body.nf {
   position: absolute;
   left: 12%;
   right: 12%;
-  top: 5px;
-  border-top: 2px dashed rgba(42, 28, 19, 0.38);
+  top: 7px;
+  border-top: 3px dashed rgba(83, 83, 83, 0.56);
 }
 
 .nf-obstacle {
-  filter: drop-shadow(0 7px 0 rgba(0, 0, 0, 0.18));
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.16);
 }
 
 .nf-obstacle--rock {
-  border: 2px solid #2b2926;
-  border-radius: 48% 52% 38% 42%;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.35) 0 8px, transparent 9px),
-    linear-gradient(135deg, #9b968e, #5e5a54);
+  border: 0;
+  border-radius: 0;
+  background: #777777;
+  clip-path: polygon(0 32%, 12% 32%, 12% 14%, 30% 14%, 30% 0, 68% 0, 68% 14%, 86% 14%, 86% 32%, 100% 32%, 100% 100%, 0 100%);
+  box-shadow:
+    inset 8px 8px 0 #999999,
+    inset -8px -8px 0 #555555,
+    6px 6px 0 rgba(0, 0, 0, 0.16);
 }
 
 .nf-obstacle--stump {
-  border: 2px solid #2a1c13;
-  border-radius: 10px 10px 7px 7px;
-  background:
-    radial-gradient(ellipse at 50% 8%, #d2a26e 0 26%, #7b5031 27% 38%, transparent 39%),
-    repeating-linear-gradient(90deg, #8b5a34 0 9px, #704527 10px 15px);
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, #8a6a4d 0 10px, #6f5138 10px 20px);
+  clip-path: polygon(0 10%, 10% 10%, 10% 0, 90% 0, 90% 10%, 100% 10%, 100% 100%, 0 100%);
+  box-shadow:
+    inset 0 8px 0 #b18a62,
+    inset -7px 0 0 rgba(0, 0, 0, 0.18),
+    6px 6px 0 rgba(0, 0, 0, 0.16);
 }
 
 .nf-obstacle--bramble {
-  border: 2px solid #241a13;
-  border-radius: 50% 50% 24% 24%;
-  background:
-    linear-gradient(45deg, transparent 42%, rgba(255, 254, 240, 0.35) 43% 46%, transparent 47%),
-    linear-gradient(-45deg, transparent 42%, rgba(255, 254, 240, 0.28) 43% 46%, transparent 47%),
-    radial-gradient(circle at 50% 100%, #36523b 0 52%, #1e2f24 53%);
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, #526b58 0 10px, #3e5544 10px 20px);
+  clip-path: polygon(0 42%, 12% 42%, 12% 24%, 24% 24%, 24% 10%, 42% 10%, 42% 0, 62% 0, 62% 10%, 78% 10%, 78% 24%, 88% 24%, 88% 42%, 100% 42%, 100% 100%, 0 100%);
+  box-shadow:
+    inset 8px 8px 0 rgba(255, 255, 255, 0.14),
+    inset -8px -8px 0 rgba(0, 0, 0, 0.2),
+    6px 6px 0 rgba(0, 0, 0, 0.16);
 }
 
 .nf-home {
   display: grid;
   place-items: center;
-  border: 3px solid #ffffff;
-  border-radius: 999px;
+  border: 4px solid #ffffff;
+  border-radius: 0;
   background: #090909;
   box-shadow:
-    0 0 0 2px rgba(0, 0, 0, 0.75),
-    0 10px 20px rgba(0, 0, 0, 0.28);
+    0 0 0 3px rgba(0, 0, 0, 0.75),
+    8px 8px 0 rgba(0, 0, 0, 0.24);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -232,10 +253,10 @@ body.nf {
 .nf-home::after {
   content: "";
   position: absolute;
-  inset: -10px;
-  border: 2px dashed rgba(255, 255, 255, 0.76);
-  border-radius: inherit;
-  animation: nf-home-pulse 1.4s ease-in-out infinite;
+  inset: -12px;
+  border: 3px dashed rgba(255, 255, 255, 0.76);
+  border-radius: 0;
+  animation: nf-home-pulse 1.4s steps(2, end) infinite;
 }
 
 @keyframes nf-home-pulse {
@@ -250,6 +271,7 @@ body.nf {
   width: auto;
   height: 116px;
   inset: auto;
+  image-rendering: auto;
   will-change: transform;
   transform-origin: 50% 100%;
   pointer-events: none;
@@ -262,7 +284,7 @@ body.nf {
   z-index: 10;
   padding: 7px 11px;
   border: 2px solid rgba(255, 255, 255, 0.88);
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(9, 9, 9, 0.78);
   color: #ffffff;
   font-size: 11px;
@@ -295,7 +317,7 @@ body.nf {
   width: 44px;
   height: 44px;
   border: 2px solid #ffffff;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(9, 9, 9, 0.76);
   color: #ffffff;
   font: 700 15px "Spline Sans Mono", monospace;
@@ -315,7 +337,7 @@ body.nf {
     bottom: 12px;
     max-width: 104px;
     padding: 6px 8px;
-    border-radius: 14px;
+    border-radius: 0;
     line-height: 1.35;
     text-align: center;
   }
@@ -336,7 +358,6 @@ body.nf {
 
   .nf-game {
     height: 430px;
-    border-radius: 20px;
   }
 }
 
