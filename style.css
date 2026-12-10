@@ -299,13 +299,13 @@ li a {
 }
 
 .mini-arrow {
-  top: -58px;
+  top: -73px;
   left: 50%;
   z-index: 1;
-  width: 120px;
-  height: 66px;
+  width: 170px;
+  height: 94px;
   overflow: visible;
-  transform: translate(-60%, 44px) scale(0.25) rotate(14deg);
+  transform: translate(-68%, 44px) scale(0.25) rotate(14deg);
   transform-origin: 20% 80%;
 }
 
@@ -314,6 +314,8 @@ li a {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 205;
+  stroke-dashoffset: 205;
 }
 
 .mini-arrow__outline {
@@ -324,6 +326,11 @@ li a {
 .mini-arrow__line {
   stroke: var(--minesa-brown);
   stroke-width: 4px;
+}
+
+.mini-arrow__head-outline,
+.mini-arrow__head {
+  opacity: 0;
 }
 
 .mini-arrow__head-outline {
@@ -338,6 +345,32 @@ li a {
   stroke: var(--minesa-brown);
   stroke-width: 2px;
   stroke-linejoin: round;
+}
+
+.project-item--mini .project-link .list-icon {
+  transition:
+    opacity 160ms ease,
+    transform 360ms cubic-bezier(0.2, 1.35, 0.32, 1);
+  transform-origin: 50% 50%;
+}
+
+.project-item--mini .project-link:hover .list-icon,
+.project-item--mini .project-link:focus-visible .list-icon,
+.project-item--mini:focus-within .project-link .list-icon {
+  opacity: 0;
+  transform: scale(0.45) rotate(-12deg);
+}
+
+@keyframes mini-arrow-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mini-arrow-head-in {
+  to {
+    opacity: 1;
+  }
 }
 
 .mini-discord,
@@ -378,21 +411,39 @@ li a {
 .project-item--mini a:focus-visible ~ .mini-sticker,
 .project-item--mini:focus-within .mini-sticker {
   opacity: 1;
-  transform: translate(-165px, -50px) scale(1) rotate(-10deg);
+  transform: translate(-190px, -50px) scale(1) rotate(-10deg);
 }
 
 .project-item--mini a:hover ~ .mini-arrow,
 .project-item--mini a:focus-visible ~ .mini-arrow,
 .project-item--mini:focus-within .mini-arrow {
   opacity: 1;
-  transform: translate(-60%, 0) scale(1) rotate(-3deg);
+  transform: translate(-68%, 0) scale(1) rotate(-3deg);
+}
+
+.project-item--mini a:hover ~ .mini-arrow .mini-arrow__outline,
+.project-item--mini a:hover ~ .mini-arrow .mini-arrow__line,
+.project-item--mini a:focus-visible ~ .mini-arrow .mini-arrow__outline,
+.project-item--mini a:focus-visible ~ .mini-arrow .mini-arrow__line,
+.project-item--mini:focus-within .mini-arrow .mini-arrow__outline,
+.project-item--mini:focus-within .mini-arrow .mini-arrow__line {
+  animation: mini-arrow-draw 620ms ease-out 110ms forwards;
+}
+
+.project-item--mini a:hover ~ .mini-arrow .mini-arrow__head-outline,
+.project-item--mini a:hover ~ .mini-arrow .mini-arrow__head,
+.project-item--mini a:focus-visible ~ .mini-arrow .mini-arrow__head-outline,
+.project-item--mini a:focus-visible ~ .mini-arrow .mini-arrow__head,
+.project-item--mini:focus-within .mini-arrow .mini-arrow__head-outline,
+.project-item--mini:focus-within .mini-arrow .mini-arrow__head {
+  animation: mini-arrow-head-in 160ms ease-out 620ms forwards;
 }
 
 .project-item--mini a:hover ~ .mini-discord,
 .project-item--mini a:focus-visible ~ .mini-discord,
 .project-item--mini:focus-within .mini-discord {
   opacity: 1;
-  transform: translate(45px, -74px) scale(1) rotate(9deg);
+  transform: translate(60px, -74px) scale(1) rotate(9deg);
 }
 
 .project-item--mini a:hover ~ .mini-vercel,
@@ -405,6 +456,18 @@ li a {
 @media (prefers-reduced-motion: reduce) {
   .hover-part {
     transition: opacity 1ms ease;
+  }
+
+  .mini-arrow__outline,
+  .mini-arrow__line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .mini-arrow__head-outline,
+  .mini-arrow__head {
+    opacity: 1;
+    animation: none;
   }
 }
 
