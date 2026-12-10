@@ -12,12 +12,12 @@ window.MINESA_CHIPS = {
     height: 19.4,
     href: "./index.html",
   },
-  "mini-interaction": {
-    label: "mini-interaction",
-    icon: "assets/member/chip-mini-interaction.svg",
+  "mini-interactions": {
+    label: "mini-interactions",
+    icon: "assets/member/chip-mini-interactions.svg",
     width: 38,
     height: 19,
-    href: "https://theminesastudios.github.io/mini-interaction-website/",
+    href: "https://mini-interactions.theminesa.studio/",
   },
   darkvoid: {
     label: "DarkVoid",
@@ -73,7 +73,7 @@ window.MINESA_MEMBERS = {
     quote: "Design first. Developer second.",
     bio: [
       ["I am the owner and designer at", { chip: "minesa" }, "since 2021."],
-      ["Now, I am building", { chip: "mini-interaction" }, "for hosting Discord apps that only command matters."],
+      ["Now, I am building", { chip: "mini-interactions" }, "for hosting Discord apps that only command matters."],
       ["I have designed && coded the website of", { chip: "darkvoid" }, "for the gamers who wants the safest game experience."],
       ["Additionally, I've contributed", { chip: "dungeon-blitz" }, "preservation project to make the game have a comeback."],
     ],
