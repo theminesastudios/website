@@ -15,19 +15,25 @@
       crop: [5, 3, 199, 279],
     },
     run: {
-      src: "/assets/stickers/paladin-run.webp",
+      src: "/assets/404/paladin-run-sheet.webp",
       height: 116,
       crop: [4, 4, 282, 326],
+      frameWidth: 290,
+      frames: 16,
     },
     jump: {
-      src: "/assets/404/paladin-jump.webp",
+      src: "/assets/404/paladin-jump-sheet.webp",
       height: 104,
       crop: [2, 2, 225, 205],
+      frameWidth: 230,
+      frames: 16,
     },
     fall: {
-      src: "/assets/404/paladin-fall.webp",
+      src: "/assets/404/paladin-fall-sheet.webp",
       height: 116,
       crop: [3, 3, 224, 267],
+      frameWidth: 230,
+      frames: 16,
     },
   };
 
@@ -55,6 +61,7 @@
   let groundY = 0;
   let cameraX = 0;
   let lastTime = 0;
+  let stateStartedAt = 0;
   let won = false;
   const segments = new Map();
   const obstacleTypes = ["rock", "stump", "bramble"];
@@ -381,11 +388,15 @@
 
   function updateSpriteState() {
     const moving = Math.abs(player.vx) > 32 && (keys.left || keys.right);
-    player.state = !player.grounded
+    const state = !player.grounded
       ? (player.vy > 0 ? "jump" : "fall")
       : moving
         ? "run"
         : "idle";
+    if (state !== player.state) {
+      player.state = state;
+      stateStartedAt = performance.now();
+    }
   }
 
   function drawPlayer() {
@@ -394,7 +405,11 @@
     const image = meta.image;
     if (!image.complete || !image.naturalWidth) return;
 
-    const [sx, sy, sw, sh] = meta.crop;
+    const [cropX, sy, sw, sh] = meta.crop;
+    const frame = meta.frames
+      ? Math.floor(((performance.now() - stateStartedAt) / 80) % meta.frames)
+      : 0;
+    const sx = cropX + frame * (meta.frameWidth || 0);
     const scale = clamp(0.82, height / 560, 1);
     const displayHeight = meta.height * scale;
     const displayWidth = displayHeight * (sw / sh);
