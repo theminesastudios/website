@@ -123,7 +123,7 @@ body.nf {
 
 .nf-touch {
   position: absolute;
-  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 3;
   display: none;
@@ -196,8 +196,6 @@ body.nf {
   }
 
   .nf-status {
-    left: auto;
-    right: max(16px, env(safe-area-inset-right));
     max-width: 112px;
     padding: 6px 8px;
     line-height: 1.35;
