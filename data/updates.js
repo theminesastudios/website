@@ -7,6 +7,18 @@
 // date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
 window.MINESA_UPDATES = [
   {
+    slug: "2026-12-10",
+    date: "2026-12-10",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-12-10-cover.webp",
+    imageWidth: 1596,
+    imageHeight: 985,
+    imageAlt: "Three adventurers overlooking a cathedral city at sunset in a classical fantasy painting",
+    title: "Shadowstalker polish, smoother crowds, and a large fix pass",
+    summary: "Rogue ability follow-ups, custom status icons, clearer quests, better mobile aiming, faster crowded areas, and gameplay fixes.",
+    body: "data/updates/2026-12-10.md",
+  },
+  {
     slug: "2026-12-03",
     date: "2026-12-03",
     project: "Dungeon Blitz R",
