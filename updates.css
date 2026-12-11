@@ -48,8 +48,8 @@
 }
 
 .updates-page ::selection {
-  background: var(--u-violet);
-  color: #fff;
+  background: rgba(119, 93, 80, 0.24);
+  color: inherit;
 }
 
 .u-sr {
