@@ -15,7 +15,7 @@ window.MINESA_UPDATES = [
     imageHeight: 985,
     imageAlt: "Three adventurers overlooking a cathedral city at sunset in a classical fantasy painting",
     title: "Shadowstalker polish, smoother crowds, and a large fix pass",
-    summary: "Rogue ability follow-ups, custom status icons, clearer quests, better mobile aiming, faster crowded areas, and a long list of gameplay fixes.",
+    summary: "Rogue ability follow-ups, custom status icons, clearer quests, better mobile aiming, faster crowded areas, and gameplay fixes.",
     body: "data/updates/2026-12-10.md",
   },
   {
