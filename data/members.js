@@ -10,7 +10,7 @@ window.MINESA_CHIPS = {
     icon: "assets/navigation-assets/Logo.svg",
     width: 20,
     height: 19.4,
-    href: "./index.html",
+    href: "./",
   },
   "mini-interactions": {
     label: "mini-interactions",
@@ -30,7 +30,7 @@ window.MINESA_CHIPS = {
     icon: "assets/updates/dungeon-blitz-mark.svg",
     width: 24.57,
     height: 19,
-    href: "./dungeon-blitz-r.html",
+    href: "./dungeon-blitz-r",
   },
 };
 

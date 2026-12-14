@@ -1,97 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://theminesa.studio/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/og-home.jpg</image:loc>
+      <image:title>The Minesa Studios projects including Dungeon Blitz R</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://theminesa.studio/dungeon-blitz-r.html</loc>
-    <lastmod>2026-10-30</lastmod>
+    <loc>https://theminesa.studio/dungeon-blitz-r</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/dungeon-blitz-r/og.jpg</image:loc>
+      <image:title>Dungeon Blitz R</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/dungeon-blitz-r/main-bg.webp</image:loc>
+      <image:title>Dungeon Blitz R side-scrolling dungeon landscape</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://theminesa.studio/updates.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://theminesa.studio/updates</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-12-03</loc>
+    <loc>https://theminesa.studio/update?post=2026-12-10</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/updates/2026-12-10-cover.webp</image:loc>
+      <image:title>Shadowstalker polish, smoother crowds, and a large fix pass</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theminesa.studio/update?post=2026-12-03</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-11-26</loc>
+    <loc>https://theminesa.studio/update?post=2026-11-26</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-11-19</loc>
+    <loc>https://theminesa.studio/update?post=2026-11-19</loc>
     <lastmod>2026-11-19</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-11-12</loc>
+    <loc>https://theminesa.studio/update?post=2026-11-12</loc>
     <lastmod>2026-11-13</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-11-05</loc>
+    <loc>https://theminesa.studio/update?post=2026-11-05</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-10-29</loc>
+    <loc>https://theminesa.studio/update?post=2026-10-29</loc>
     <lastmod>2026-10-30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-10-22</loc>
+    <loc>https://theminesa.studio/update?post=2026-10-22</loc>
     <lastmod>2026-10-23</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/update.html?post=2026-10-16</loc>
+    <loc>https://theminesa.studio/update?post=2026-10-16</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/yin.html</loc>
+    <loc>https://theminesa.studio/yin</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/yin-privacy.html</loc>
+    <loc>https://theminesa.studio/yin-privacy</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/yin-terms.html</loc>
+    <loc>https://theminesa.studio/yin-terms</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/team.html</loc>
+    <loc>https://theminesa.studio/team</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/member.html?user=cheetoo</loc>
+    <loc>https://theminesa.studio/member?user=cheetoo</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/member.html?user=telahair</loc>
+    <loc>https://theminesa.studio/member?user=telahair</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/member.html?user=neo</loc>
+    <loc>https://theminesa.studio/member?user=neo</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://theminesa.studio/member.html?user=mica</loc>
+    <loc>https://theminesa.studio/member?user=mica</loc>
     <lastmod>2026-10-17</lastmod>
     <priority>0.3</priority>
   </url>

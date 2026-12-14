@@ -470,7 +470,7 @@
     won = true;
     status.textContent = "Home reached — heading back…";
     window.setTimeout(() => {
-      window.location.href = "/index.html";
+      window.location.href = "/";
     }, 520);
   }
 
@@ -586,7 +586,7 @@
         hitHome = true;
       }
     });
-    if (hitHome) window.location.href = "/index.html";
+    if (hitHome) window.location.href = "/";
   });
 
   game.addEventListener("pointerdown", () => game.focus({ preventScroll: true }));

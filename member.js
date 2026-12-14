@@ -31,7 +31,7 @@
       el("h1", { class: "m-hero m-hero--missing" }, [el("span", { class: "m-meet", text: "Who's that?" })]),
       el("p", { class: "m-quote" }, [
         "We couldn't find that member. ",
-        el("a", { class: "m-inline-link", href: "./team.html", text: "Meet the whole team" }),
+        el("a", { class: "m-inline-link", href: "./team", text: "Meet the whole team" }),
         ".",
       ]),
     );
@@ -39,7 +39,7 @@
   }
 
   // ---------- SEO ----------
-  const url = `${SITE}/member.html?user=${key}`;
+  const url = `${SITE}/member?user=${key}`;
   const description = `${member.name} (${member.fullName}) at The Minesa Studios: “${member.quote}”`;
   document.title = `Meet with ${member.name} | The Minesa Studios`;
   const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute("content", value);
@@ -99,7 +99,7 @@
       {},
       others.map(([k, m], index) =>
         el("li", { style: `--i: ${index}` }, [
-          el("a", { class: "m-roster__link", href: `./member.html?user=${k}`, style: `--color: ${m.color}` }, [
+          el("a", { class: "m-roster__link", href: `./member?user=${k}`, style: `--color: ${m.color}` }, [
             el("img", {
               class: "m-roster__avatar",
               src: m.avatar,
@@ -113,7 +113,7 @@
         ]),
       ),
     ),
-    el("a", { class: "m-roster__all", href: "./team.html", text: "Whole team" }),
+    el("a", { class: "m-roster__all", href: "./team", text: "Whole team" }),
   ]);
   const heroWrap = el("div", { class: "m-hero-wrap" }, [hero, roster]);
   roster.addEventListener("click", (e) => {
