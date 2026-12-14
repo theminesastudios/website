@@ -327,7 +327,16 @@
 		return match ? match.browser_download_url : null;
 	};
 
-	const releasePromise = loadRelease();
+	let releaseFailed = false;
+	let releasePromise;
+	function fetchRelease() {
+		releasePromise = loadRelease().catch((err) => {
+			releaseFailed = true;
+			throw err;
+		});
+	}
+
+	fetchRelease();
 
 	releasePromise
 		.then((release) => {
@@ -358,6 +367,10 @@
 			event.preventDefault();
 			const key = link.dataset.launcherAsset || platform;
 			if (!ASSETS[key]) return;
+			if (releaseFailed) {
+				releaseFailed = false;
+				fetchRelease();
+			}
 			releasePromise
 				.then((release) => {
 					const url = urlFor(release, key);
