@@ -321,22 +321,25 @@
 			});
 	}
 
-	loadRelease()
+	const urlFor = (release, key) => {
+		const assets = Array.isArray(release.assets) ? release.assets : [];
+		const match = assets.find((asset) => ASSETS[key].pattern.test(asset.name));
+		return match ? match.browser_download_url : null;
+	};
+
+	const releasePromise = loadRelease();
+
+	releasePromise
 		.then((release) => {
-			const assets = Array.isArray(release.assets) ? release.assets : [];
 			const version = String(release.tag_name || "").replace(/^v/, "");
-			const urlFor = (key) => {
-				const match = assets.find((asset) => ASSETS[key].pattern.test(asset.name));
-				return match ? match.browser_download_url : null;
-			};
 
 			assetLinks.forEach((link) => {
-				const url = urlFor(link.dataset.launcherAsset);
+				const url = urlFor(release, link.dataset.launcherAsset);
 				if (url) link.href = url;
 			});
 
 			if (!target) return;
-			const url = urlFor(platform);
+			const url = urlFor(release, platform);
 			if (!url) return;
 			buttons.forEach((button) => {
 				button.href = url;
@@ -346,4 +349,26 @@
 		.catch((err) => {
 			console.warn("Could not load the latest launcher release:", err);
 		});
+
+	// Until the release request finishes the links only know their section anchor. Never follow
+	// that placeholder: wait for the release, then navigate to the installer directly.
+	[...buttons, ...assetLinks].forEach((link) => {
+		link.addEventListener("click", (event) => {
+			if (!link.hash) return;
+			event.preventDefault();
+			const key = link.dataset.launcherAsset || platform;
+			if (!ASSETS[key]) return;
+			releasePromise
+				.then((release) => {
+					const url = urlFor(release, key);
+					if (!url) throw new Error(`No launcher installer found for ${key}`);
+					link.href = url;
+					window.location.assign(url);
+				})
+				.catch((err) => {
+					console.warn("Could not start the launcher download:", err);
+					if (metaEl) metaEl.textContent = "Download unavailable — please try again";
+				});
+		});
+	});
 })();
