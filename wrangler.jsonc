@@ -2,10 +2,13 @@
 	"name": "theminesa-website",
 	"compatibility_date": "2026-12-10",
 	"workers_dev": true,
+	"main": "src/index.js",
 	"previews": {},
 	"assets": {
 		"directory": "./",
-		"not_found_handling": "404-page"
+		"not_found_handling": "404-page",
+		"binding": "ASSETS",
+		"run_worker_first": true
 	},
 	"env": {
 		"production": {
