@@ -209,14 +209,14 @@
       const newIndex = indexJs.replace(marker, `${marker}${entry}\n`);
 
       const today = new Date().toISOString().slice(0, 10);
-      const postUrl = `https://theminesa.studio/update.html?post=${slug}`;
+      const postUrl = `https://theminesa.studio/update?post=${slug}`;
       let newSitemap = sitemap.replace(
-        /(<loc>https:\/\/theminesa\.studio\/updates\.html<\/loc>\s*<lastmod>)[^<]*/,
+        /(<loc>https:\/\/theminesa\.studio\/updates<\/loc>\s*<lastmod>)[^<]*/,
         `$1${today}`,
       );
       if (!newSitemap.includes(postUrl)) {
         newSitemap = newSitemap.replace(
-          /(\s*<url>\s*<loc>https:\/\/theminesa\.studio\/update\.html\?post=)/,
+          /(\s*<url>\s*<loc>https:\/\/theminesa\.studio\/update\?post=)/,
           `\n  <url>\n    <loc>${postUrl}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.6</priority>\n  </url>$1`,
         );
       }

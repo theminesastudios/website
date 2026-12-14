@@ -20,7 +20,7 @@
     timeZone: "UTC",
   });
   const formatDate = (iso) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
-  const postUrl = (post) => `./update.html?post=${encodeURIComponent(post.slug)}`;
+  const postUrl = (post) => `./update?post=${encodeURIComponent(post.slug)}`;
 
   // Shared names let the art, side label and date morph from the card into the post.
   const morph = (node, part, post) => {
@@ -100,14 +100,14 @@
         el("p", { class: "post-kicker", text: "Update not found" }),
         el("p", { class: "post-missing" }, [
           "That post has moved or never existed. ",
-          el("a", { href: "./updates.html", text: "See all updates" }),
+          el("a", { href: "./updates", text: "See all updates" }),
           ".",
         ]),
       );
       return;
     }
 
-    const url = `${SITE}/update.html?post=${encodeURIComponent(post.slug)}`;
+    const url = `${SITE}/update?post=${encodeURIComponent(post.slug)}`;
     const title = `${post.title} · ${post.project}${post.version ? ` ${post.version}` : ""}`;
     document.title = `${title} | The Minesa Studios`;
     const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute("content", value);
