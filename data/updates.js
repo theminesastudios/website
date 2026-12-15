@@ -5,7 +5,7 @@
 // Each post's text is Markdown in data/updates/<slug>.md (headings, lists, **bold**, links,
 // `code`, quotes). To publish a post, add its Markdown file and an entry here.
 // date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
-window.MINESA_UPDATES = [
+globalThis.MINESA_UPDATES = [
   {
     slug: "2026-12-10",
     date: "2026-12-10",
