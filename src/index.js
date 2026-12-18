@@ -132,7 +132,7 @@ function previewFor(url) {
 	if (url.pathname === "/dungeon-blitz-r") {
 		return {
 			title: "Dungeon Blitz R: play Dungeon Blitz again",
-			description: "A free-to-play, side-scrolling brawler with light RPG and MMO elements. Play in your browser or with the launcher.",
+			description: "DBR: the free fan-made Dungeon Blitz revival, with browser and touch play, quality-of-life progression changes and active patches.",
 			url: `${SITE}/dungeon-blitz-r`,
 			image: GAMEPLAY_IMAGE,
 			imageAlt: "A rogue facing goblins in a Dungeon Blitz forest",
@@ -168,7 +168,8 @@ function previewFor(url) {
 
 async function withDiscordPreview(response, input) {
 	if (!input || !(response.headers.get("content-type") || "").includes("text/html")) return response;
-	const html = await response.text();
+	const html = (await response.text())
+		.replace(/<meta\s+(?:property|name)=["'](?:og:(?:site_name|title|description|url|type|image(?::(?:width|height|alt))?)|twitter:card|theme-color)["'][^>]*>\s*/gi, "");
 	const openingHead = /<head\b[^>]*>/i.exec(html);
 	if (!openingHead) return response;
 	const afterHead = openingHead.index + openingHead[0].length;
