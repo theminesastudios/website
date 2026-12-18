@@ -129,24 +129,6 @@ function previewFor(url) {
 			],
 		};
 	}
-	if (url.pathname === "/dungeon-blitz-r/compare") {
-		return {
-			title: "Which Dungeon Blitz revival should you play?",
-			description: "Compare DBR, Dungeon Blitz: Revival, Dungeon Blitz Online and DB Revamped by platforms, party size, gameplay changes, cost and content.",
-			url: `${SITE}/dungeon-blitz-r/compare`,
-			image: `${SITE}/assets/dungeon-blitz-r/og.jpg`,
-			imageAlt: "Dungeon Blitz R characters in a side-scrolling dungeon landscape",
-			eyebrow: "**Server comparison** · DBR, Revival, DBO and DB Revamped",
-			primaryLabel: "Read comparison",
-			primaryUrl: `${SITE}/dungeon-blitz-r/compare`,
-			links: [
-				[`${SITE}/dungeon-blitz-r`, "DBR overview"],
-				[PLAY_URL, "Play DBR"],
-				[DISCORD_URL, "Discord"],
-			],
-			type: "article",
-		};
-	}
 	if (url.pathname === "/dungeon-blitz-r") {
 		return {
 			title: "Dungeon Blitz R: play Dungeon Blitz again",
@@ -186,7 +168,8 @@ function previewFor(url) {
 
 async function withDiscordPreview(response, input) {
 	if (!input || !(response.headers.get("content-type") || "").includes("text/html")) return response;
-	const html = await response.text();
+	const html = (await response.text())
+		.replace(/<meta\s+(?:property|name)=["'](?:og:(?:site_name|title|description|url|type|image(?::(?:width|height|alt))?)|twitter:card|theme-color)["'][^>]*>\s*/gi, "");
 	const openingHead = /<head\b[^>]*>/i.exec(html);
 	if (!openingHead) return response;
 	const afterHead = openingHead.index + openingHead[0].length;
@@ -211,14 +194,7 @@ export default {
 		if (url.pathname.endsWith("/index.html")) return redirectTo(url, url.pathname.slice(0, -10));
 		if (url.pathname.endsWith(".html")) return redirectTo(url, url.pathname.slice(0, -5));
 		if (url.pathname === "/dungeon-blitz-r/") return redirectTo(url, "/dungeon-blitz-r");
-		if (url.pathname === "/dungeon-blitz-r/compare/") return redirectTo(url, "/dungeon-blitz-r/compare");
-		let assetRequest = request;
-		if (url.pathname === "/dungeon-blitz-r/compare") {
-			const assetUrl = new URL(request.url);
-			assetUrl.pathname = "/dungeon-blitz-r/compare/";
-			assetRequest = new Request(assetUrl.toString(), request);
-		}
-		const response = await env.ASSETS.fetch(assetRequest);
+		const response = await env.ASSETS.fetch(request);
 		if (request.method !== "GET") return response;
 		return withDiscordPreview(response, previewFor(url));
 	},
