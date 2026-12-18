@@ -15,7 +15,7 @@ globalThis.MINESA_UPDATES = [
     imageHeight: 1174,
     imageAlt: "A classical-style painting of a red-haired crowned woman flying over the sea toward a woman reclining on a white bull, with winged cherubs overhead",
     title: "Winter in Felbridge, hero switching, and smoother crowded towns",
-    summary: "Felbridge gets its winter look and music, Change Hero arrives in the HUD, World chat becomes the social hub, and combat, dungeon, Discord, and performance fixes smooth out the week.",
+    summary: "Winter settles over Felbridge, Change Hero makes swapping characters easier, World chat becomes the shared town square, and a broad fix pass smooths combat, dungeons, Discord, and crowded towns.",
     body: "data/updates/2026-12-17.md",
   },
   {
