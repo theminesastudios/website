@@ -35,20 +35,6 @@ window.MINESA_CHIPS = {
 };
 
 window.MINESA_MEMBERS = {
-  cheetoo: {
-    name: "Cheetoo",
-    fullName: "Paul I.",
-    color: "#f8ade3",
-    avatar: "assets/team/avatar-cheetoo.svg",
-    quote: "Code like a cheetoo.",
-    bio: [
-      ["I am member of", { chip: "minesa" }, "since 2025."],
-      ["I am working as maintainer on", { chip: "dungeon-blitz" }, "preservation project."],
-    ],
-    socials: {},
-    signature: { src: "assets/signatures/cheetoo.svg", width: 395, height: 248 },
-    gallery: [],
-  },
   telahair: {
     name: "Telahair",
     fullName: "Arda A.",
