@@ -7,6 +7,18 @@
 // date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
 globalThis.MINESA_UPDATES = [
   {
+    slug: "2026-12-17",
+    date: "2026-12-17",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-12-17-cover.webp",
+    imageWidth: 1920,
+    imageHeight: 1536,
+    imageAlt: "A classical-style winter painting of a red-haired crowned woman in orange robes flying over an icy sea toward a woman reclining on a white bull, with winged cherubs overhead",
+    title: "Winter in Felbridge, hero switching, and smoother crowded towns",
+    summary: "Winter settles over Felbridge, Change Hero makes swapping characters easier, World chat becomes the shared town square, and a broad fix pass smooths combat, dungeons, Discord, and crowded towns.",
+    body: "data/updates/2026-12-17.md",
+  },
+  {
     slug: "2026-12-10",
     date: "2026-12-10",
     project: "Dungeon Blitz R",

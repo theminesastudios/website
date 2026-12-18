@@ -25,8 +25,17 @@
   </url>
   <url>
     <loc>https://theminesa.studio/updates</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theminesa.studio/update?post=2026-12-17</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/updates/2026-12-17-cover.webp</image:loc>
+      <image:title>Winter in Felbridge, hero switching, and smoother crowded towns</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://theminesa.studio/update?post=2026-12-10</loc>
