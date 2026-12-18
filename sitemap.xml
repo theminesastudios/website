@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://theminesa.studio/dungeon-blitz-r</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://theminesa.studio/assets/dungeon-blitz-r/og.jpg</image:loc>
@@ -21,6 +21,15 @@
     <image:image>
       <image:loc>https://theminesa.studio/assets/dungeon-blitz-r/main-bg.webp</image:loc>
       <image:title>Dungeon Blitz R side-scrolling dungeon landscape</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theminesa.studio/dungeon-blitz-r/compare</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://theminesa.studio/assets/dungeon-blitz-r/og.jpg</image:loc>
+      <image:title>Compare Dungeon Blitz revival projects</image:title>
     </image:image>
   </url>
   <url>

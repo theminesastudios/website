@@ -129,10 +129,28 @@ function previewFor(url) {
 			],
 		};
 	}
+	if (url.pathname === "/dungeon-blitz-r/compare") {
+		return {
+			title: "Which Dungeon Blitz revival should you play?",
+			description: "Compare DBR, Dungeon Blitz: Revival, Dungeon Blitz Online and DB Revamped by platforms, party size, gameplay changes, cost and content.",
+			url: `${SITE}/dungeon-blitz-r/compare`,
+			image: `${SITE}/assets/dungeon-blitz-r/og.jpg`,
+			imageAlt: "Dungeon Blitz R characters in a side-scrolling dungeon landscape",
+			eyebrow: "**Server comparison** · DBR, Revival, DBO and DB Revamped",
+			primaryLabel: "Read comparison",
+			primaryUrl: `${SITE}/dungeon-blitz-r/compare`,
+			links: [
+				[`${SITE}/dungeon-blitz-r`, "DBR overview"],
+				[PLAY_URL, "Play DBR"],
+				[DISCORD_URL, "Discord"],
+			],
+			type: "article",
+		};
+	}
 	if (url.pathname === "/dungeon-blitz-r") {
 		return {
 			title: "Dungeon Blitz R: play Dungeon Blitz again",
-			description: "A free-to-play, side-scrolling brawler with light RPG and MMO elements. Play in your browser or with the launcher.",
+			description: "DBR: the free fan-made Dungeon Blitz revival, with browser and touch play, quality-of-life progression changes and active patches.",
 			url: `${SITE}/dungeon-blitz-r`,
 			image: GAMEPLAY_IMAGE,
 			imageAlt: "A rogue facing goblins in a Dungeon Blitz forest",
@@ -193,7 +211,14 @@ export default {
 		if (url.pathname.endsWith("/index.html")) return redirectTo(url, url.pathname.slice(0, -10));
 		if (url.pathname.endsWith(".html")) return redirectTo(url, url.pathname.slice(0, -5));
 		if (url.pathname === "/dungeon-blitz-r/") return redirectTo(url, "/dungeon-blitz-r");
-		const response = await env.ASSETS.fetch(request);
+		if (url.pathname === "/dungeon-blitz-r/compare/") return redirectTo(url, "/dungeon-blitz-r/compare");
+		let assetRequest = request;
+		if (url.pathname === "/dungeon-blitz-r/compare") {
+			const assetUrl = new URL(request.url);
+			assetUrl.pathname = "/dungeon-blitz-r/compare/";
+			assetRequest = new Request(assetUrl.toString(), request);
+		}
+		const response = await env.ASSETS.fetch(assetRequest);
 		if (request.method !== "GET") return response;
 		return withDiscordPreview(response, previewFor(url));
 	},
