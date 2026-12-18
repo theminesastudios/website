@@ -14,8 +14,8 @@ globalThis.MINESA_UPDATES = [
     imageWidth: 1339,
     imageHeight: 1174,
     imageAlt: "A classical-style painting of a red-haired crowned woman flying over the sea toward a woman reclining on a white bull, with winged cherubs overhead",
-    title: "The HTML5 client, winter Felbridge, and snowball fights",
-    summary: "Desktop web play moves to the new HTML5 client, Felbridge dresses up for winter with music and snowballs, character switching arrives, and combat, chat, Discord and dungeon fixes round out the release.",
+    title: "Winter in Felbridge, hero switching, and smoother crowded towns",
+    summary: "Felbridge gets its winter look and music, Change Hero arrives in the HUD, World chat becomes the social hub, and combat, dungeon, Discord, and performance fixes smooth out the week.",
     body: "data/updates/2026-12-17.md",
   },
   {
