@@ -7,6 +7,18 @@
 // date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
 globalThis.MINESA_UPDATES = [
   {
+    slug: "2026-12-17",
+    date: "2026-12-17",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-12-17-cover.webp",
+    imageWidth: 1339,
+    imageHeight: 1174,
+    imageAlt: "A classical-style painting of a red-haired crowned woman flying over the sea toward a woman reclining on a white bull, with winged cherubs overhead",
+    title: "The HTML5 client, winter Felbridge, and snowball fights",
+    summary: "Desktop web play moves to the new HTML5 client, Felbridge dresses up for winter with music and snowballs, character switching arrives, and combat, chat, Discord and dungeon fixes round out the release.",
+    body: "data/updates/2026-12-17.md",
+  },
+  {
     slug: "2026-12-10",
     date: "2026-12-10",
     project: "Dungeon Blitz R",
