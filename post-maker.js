@@ -204,8 +204,10 @@
       ]
         .filter(Boolean)
         .join("\n");
-      const marker = "window.MINESA_UPDATES = [\n";
-      if (!indexJs.includes(marker)) throw new Error("data/updates.js has an unexpected shape");
+      const marker = ["globalThis.MINESA_UPDATES = [\n", "window.MINESA_UPDATES = [\n"].find((candidate) =>
+        indexJs.includes(candidate),
+      );
+      if (!marker) throw new Error("data/updates.js has an unexpected shape");
       const newIndex = indexJs.replace(marker, `${marker}${entry}\n`);
 
       const today = new Date().toISOString().slice(0, 10);
