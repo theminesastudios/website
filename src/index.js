@@ -2,7 +2,7 @@ import "../data/updates.js";
 
 const CANONICAL_HOST = "theminesa.studio";
 const SITE = `https://${CANONICAL_HOST}`;
-const PLAY_URL = "https://dungeonblitzr.theminesa.studio/web";
+const PLAY_URL = "https://dungeonblitzr.theminesa.studio/play";
 const DISCORD_URL = "https://discord.gg/the-minesa-studios-1295512336353722438";
 const ACCENT_COLOR = 7032642;
 const GAMEPLAY_IMAGE = `${SITE}/assets/dungeon_blitz_r_view.webp`;
