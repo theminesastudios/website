@@ -15,8 +15,8 @@ globalThis.MINESA_UPDATES = [
     imageWidth: 451,
     imageHeight: 273,
     imageAlt: "Snow-covered Felbridge decorated for Christmas, with the Christmas Market and the Frostcrown reindeer mount.",
-    title: "Christmas in Felbridge, Legends' Inn, and the Paladin reworked",
-    summary: "Christmas comes to Felbridge, Legends' Inn becomes a boss rush, the Paladin gets a big rework, and the game runs faster in your browser.",
+    title: "Christmas in Felbridge, Legends' Inn, and a faster browser game",
+    summary: "Christmas comes to Felbridge, Legends' Inn becomes a boss rush, and the game runs faster in your browser.",
     body: "data/updates/2026-12-26.md",
   },
   {
