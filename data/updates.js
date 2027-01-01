@@ -7,6 +7,18 @@
 // date is ISO (YYYY-MM-DD). version is optional: posts without one show the project instead.
 globalThis.MINESA_UPDATES = [
   {
+    slug: "2026-12-31",
+    date: "2026-12-31",
+    project: "Dungeon Blitz R",
+    image: "assets/updates/2026-12-31-cover.webp",
+    imageWidth: 1671,
+    imageHeight: 941,
+    imageAlt: "A red-haired fire mage holding a swirling flame inside a torchlit guild hall.",
+    title: "Legends' Inn, guild convoys, and a lighter browser game",
+    summary: "Legends' Inn becomes a nine-stage guild raid, convoys and plundering take to the roads, Arena combat gets faster, and the browser game uses far less memory.",
+    body: "data/updates/2026-12-31.md",
+  },
+  {
     slug: "2026-12-26",
     date: "2026-12-26",
     project: "Dungeon Blitz R",
